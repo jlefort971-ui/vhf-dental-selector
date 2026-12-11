@@ -1,17 +1,1 @@
-{
-  "version": "2026-12-11-s5-manuel-v24",
-  "items": [
-    {
-      "reference": "P200-R2-40",
-      "name": "Fraise hémisphérique 2 dents pour étalonnage",
-      "machines": [
-        "S5"
-      ],
-      "materials": [
-        "Étalonnage"
-      ],
-      "note": "Référence d’outil explicitement citée dans le contenu de livraison S5, FR 19.",
-      "source": "https://www.vhf.com/en/company/download/?utm_source=chatgpt.com"
-    }
-  ]
-}
+{"version":"2026-12-11-initial","items":[]}

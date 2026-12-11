@@ -21,9 +21,3 @@ V2.3 : VUES ECLATEES
 - Cliquer sur l'image pour placer un repère et saisir la référence et la désignation.
 - Exporter les repères JSON pour sauvegarder. Les images et repères sont LOCAUX au navigateur, non partagés avec les collègues.
 - Aucun éclaté constructeur n'est inclus : demander les planches officielles au SAV vhf et les droits de diffusion avant une intégration centralisée.
-
-V2.4 : Ajout des composants S5 cites dans le manuel constructeur, avec pages FR et statut reference a confirmer. Le site de telechargements vhf fournit des fiches techniques, pas un catalogue de pieces SAV complet. Ne pas confondre nom de composant et reference commerciale.
-
-V2.5 : références officielles complémentaires E3, N4+, K5, K5+, S5. Les autres modèles restent filtrables ; les références absentes ne sont pas inventées. Vérifier chaque commande selon numéro de série et pays.
-
-V2.6 : Dans Pièces détachées, sélectionner un modèle puis saisir et enregistrer son numéro de série. Stockage local par modèle, pas de partage entre appareils. Le numéro ne filtre PAS les compatibilités faute de table constructeur par plage de séries.
