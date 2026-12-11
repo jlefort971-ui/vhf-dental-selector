@@ -1,1 +1,104 @@
-{"version":"2026-12-11-initial","items":[{"reference":"2880","name":"Pince de serrage 3 mm SFE 300E, inoxydable","category":"SAV technique","machines":["E4","E5"],"source":"https://shop.vhf.com/product/cat-service-maintenance-parts/et-collet-chuck-3-mm-for-sfe-300e-rust-proof-e5-e4-2880/","note":"Vérifier la broche et le numéro de série."},{"reference":"1730B","name":"Kit de service de broche","category":"Entretien","machines":["K5","R5"],"source":"https://shop.vhf.com/product/cat-service-maintenance-parts/service-set-2/","note":"La source mentionne N4 (pas nécessairement N4+) : compatibilité N4+ à confirmer. Autres modèles source : S1 et S2."},{"reference":"312787","name":"Clé dynamométrique 0,9 Nm pour pince IMT","category":"Accessoire","machines":["K5","K5+","N4+","S5","R5","Z4"],"source":"https://shop.vhf.com/product-category/cat-service-maintenance-parts/","note":"Vérifier le modèle de pince ; la source mentionne aussi N4 et S1-S5."},{"reference":"30687","name":"Kit de maintenance utilisateur, démarrage E4","category":"Entretien","machines":["E4"],"source":"https://shop.vhf.com/product-category/cat-service-maintenance-parts/"},{"reference":"312761","name":"Kit de maintenance utilisateur, démarrage E5","category":"Entretien","machines":["E5"],"source":"https://shop.vhf.com/product-category/cat-service-maintenance-parts/"}]}
+{
+  "version": "v2.7",
+  "items": [
+    {
+      "reference": "2880",
+      "name": "Pince de serrage 3 mm",
+      "machines": [
+        "E4",
+        "E5"
+      ],
+      "category": "Maintenance",
+      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
+    },
+    {
+      "reference": "30814",
+      "name": "Kit de maintenance",
+      "machines": [
+        "E3"
+      ],
+      "category": "Maintenance",
+      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
+    },
+    {
+      "reference": "30501",
+      "name": "Broche SFN+ 400P",
+      "machines": [
+        "N4+"
+      ],
+      "category": "Maintenance",
+      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
+    },
+    {
+      "reference": "1888",
+      "name": "Protection capteur de dépression",
+      "machines": [
+        "K5"
+      ],
+      "category": "Maintenance",
+      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
+    },
+    {
+      "reference": "1728",
+      "name": "Pince de serrage 3 mm",
+      "machines": [
+        "K5",
+        "K5+",
+        "S5"
+      ],
+      "category": "Maintenance",
+      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
+    },
+    {
+      "reference": "1785",
+      "name": "Blocs d’étalonnage",
+      "machines": [
+        "N4+"
+      ],
+      "category": "Maintenance",
+      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
+    },
+    {
+      "reference": "30687",
+      "name": "Kit de maintenance",
+      "machines": [
+        "E4"
+      ],
+      "category": "Maintenance",
+      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
+    },
+    {
+      "reference": "312761",
+      "name": "Kit de maintenance",
+      "machines": [
+        "E5"
+      ],
+      "category": "Maintenance",
+      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
+    },
+    {
+      "reference": "312787",
+      "name": "Clé dynamométrique 0,9 Nm",
+      "machines": [
+        "K5",
+        "K5+",
+        "N4+",
+        "S5",
+        "R5",
+        "Z4"
+      ],
+      "category": "Maintenance",
+      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
+    },
+    {
+      "reference": "1730B",
+      "name": "Kit de service de broche",
+      "machines": [
+        "K5",
+        "R5"
+      ],
+      "category": "Maintenance",
+      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
+    }
+  ]
+}

@@ -1,1 +1,1 @@
-{"version":"2026-12-11-initial","items":[]}
+{"version": "v2.7", "items": [{"reference": "P200-R2-40", "name": "Fraise d’étalonnage S5", "machines": ["S5"], "materials": ["Étalonnage"]}]}
