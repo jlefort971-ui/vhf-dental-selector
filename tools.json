@@ -1,1 +1,625 @@
-{"version": "v2.7", "items": [{"reference": "P200-R2-40", "name": "Fraise d’étalonnage S5", "machines": ["S5"], "materials": ["Étalonnage"]}]}
+{
+  "version": "v2.8-preliminaire",
+  "items": [
+    {
+      "reference": "P100-R1-35",
+      "name": "Fraise pmma / cire Ø 1 mm",
+      "machines": [],
+      "materials": [
+        "PMMA / cire"
+      ],
+      "diameter_mm": 1.0,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "P100-R1-40",
+      "name": "Fraise pmma / cire Ø 1 mm",
+      "machines": [],
+      "materials": [
+        "PMMA / cire"
+      ],
+      "diameter_mm": 1.0,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "P200-R1-35",
+      "name": "Fraise pmma / cire Ø 2 mm",
+      "machines": [],
+      "materials": [
+        "PMMA / cire"
+      ],
+      "diameter_mm": 2.0,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "P200-R1-40",
+      "name": "Fraise pmma / cire Ø 2 mm",
+      "machines": [],
+      "materials": [
+        "PMMA / cire"
+      ],
+      "diameter_mm": 2.0,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "P100-R2-35",
+      "name": "Fraise pmma / cire Ø 1 mm",
+      "machines": [],
+      "materials": [
+        "PMMA / cire"
+      ],
+      "diameter_mm": 1.0,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "P100-R2-40",
+      "name": "Fraise pmma / cire Ø 1 mm",
+      "machines": [],
+      "materials": [
+        "PMMA / cire"
+      ],
+      "diameter_mm": 1.0,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "P200-R2-35",
+      "name": "Fraise pmma / cire Ø 2 mm",
+      "machines": [],
+      "materials": [
+        "PMMA / cire"
+      ],
+      "diameter_mm": 2.0,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "P200-R2-40",
+      "name": "Fraise pmma / cire Ø 2 mm",
+      "machines": [],
+      "materials": [
+        "PMMA / cire"
+      ],
+      "diameter_mm": 2.0,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "P250-F1-35",
+      "name": "Fraise pmma / cire Ø 2.5 mm",
+      "machines": [],
+      "materials": [
+        "PMMA / cire"
+      ],
+      "diameter_mm": 2.5,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "P250-F1-40",
+      "name": "Fraise pmma / cire Ø 2.5 mm",
+      "machines": [],
+      "materials": [
+        "PMMA / cire"
+      ],
+      "diameter_mm": 2.5,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "P250-F1-40-T",
+      "name": "Fraise pmma / cire Ø 2.5 mm (AIRTOOL)",
+      "machines": [],
+      "materials": [
+        "PMMA / cire"
+      ],
+      "diameter_mm": 2.5,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "P140-R1-60",
+      "name": "Fraise pmma / cire Ø 1.4 mm (E3)",
+      "machines": [
+        "E3"
+      ],
+      "materials": [
+        "PMMA / cire"
+      ],
+      "diameter_mm": 1.4,
+      "length_mm": 60,
+      "compatibility_status": "E3 mentionnée dans le catalogue"
+    },
+    {
+      "reference": "P300-R2-60",
+      "name": "Fraise pmma / cire Ø 3 mm (E3)",
+      "machines": [
+        "E3"
+      ],
+      "materials": [
+        "PMMA / cire"
+      ],
+      "diameter_mm": 3.0,
+      "length_mm": 60,
+      "compatibility_status": "E3 mentionnée dans le catalogue"
+    },
+    {
+      "reference": "Z100-R2-35",
+      "name": "Fraise zircone Ø 1 mm",
+      "machines": [],
+      "materials": [
+        "Zircone"
+      ],
+      "diameter_mm": 1.0,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "Z100-R2-40",
+      "name": "Fraise zircone Ø 1 mm",
+      "machines": [],
+      "materials": [
+        "Zircone"
+      ],
+      "diameter_mm": 1.0,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "Z200-R3-35",
+      "name": "Fraise zircone Ø 2 mm",
+      "machines": [],
+      "materials": [
+        "Zircone"
+      ],
+      "diameter_mm": 2.0,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "Z200-R3-40",
+      "name": "Fraise zircone Ø 2 mm",
+      "machines": [],
+      "materials": [
+        "Zircone"
+      ],
+      "diameter_mm": 2.0,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "Z060-R2D-35",
+      "name": "Fraise zircone Ø 0.6 mm",
+      "machines": [],
+      "materials": [
+        "Zircone"
+      ],
+      "diameter_mm": 0.6,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "Z060-R2D-40",
+      "name": "Fraise zircone Ø 0.6 mm",
+      "machines": [],
+      "materials": [
+        "Zircone"
+      ],
+      "diameter_mm": 0.6,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "Z100-R2D-35",
+      "name": "Fraise zircone Ø 1 mm",
+      "machines": [],
+      "materials": [
+        "Zircone"
+      ],
+      "diameter_mm": 1.0,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "Z100-R2D-40",
+      "name": "Fraise zircone Ø 1 mm",
+      "machines": [],
+      "materials": [
+        "Zircone"
+      ],
+      "diameter_mm": 1.0,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "Z200-R3D-35",
+      "name": "Fraise zircone Ø 2 mm",
+      "machines": [],
+      "materials": [
+        "Zircone"
+      ],
+      "diameter_mm": 2.0,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "Z200-R3D-40",
+      "name": "Fraise zircone Ø 2 mm",
+      "machines": [],
+      "materials": [
+        "Zircone"
+      ],
+      "diameter_mm": 2.0,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "Z120-F2D-35",
+      "name": "Fraise zircone Ø 1.2 mm",
+      "machines": [],
+      "materials": [
+        "Zircone"
+      ],
+      "diameter_mm": 1.2,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "Z120-F2D-40",
+      "name": "Fraise zircone Ø 1.2 mm",
+      "machines": [],
+      "materials": [
+        "Zircone"
+      ],
+      "diameter_mm": 1.2,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "Z200-R3D-40-T",
+      "name": "Fraise zircone Ø 2 mm (AIRTOOL)",
+      "machines": [],
+      "materials": [
+        "Zircone"
+      ],
+      "diameter_mm": 2.0,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "C100-R1D-35",
+      "name": "Fraise composite Ø 1 mm",
+      "machines": [],
+      "materials": [
+        "Composite"
+      ],
+      "diameter_mm": 1.0,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "C100-R1D-40",
+      "name": "Fraise composite Ø 1 mm",
+      "machines": [],
+      "materials": [
+        "Composite"
+      ],
+      "diameter_mm": 1.0,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "C200-R1D-35",
+      "name": "Fraise composite Ø 2 mm",
+      "machines": [],
+      "materials": [
+        "Composite"
+      ],
+      "diameter_mm": 2.0,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "C200-R1D-40",
+      "name": "Fraise composite Ø 2 mm",
+      "machines": [],
+      "materials": [
+        "Composite"
+      ],
+      "diameter_mm": 2.0,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "C100-R2-35",
+      "name": "Fraise composite Ø 1 mm",
+      "machines": [],
+      "materials": [
+        "Composite"
+      ],
+      "diameter_mm": 1.0,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "C100-R2-40",
+      "name": "Fraise composite Ø 1 mm",
+      "machines": [],
+      "materials": [
+        "Composite"
+      ],
+      "diameter_mm": 1.0,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "C200-R2-35",
+      "name": "Fraise composite Ø 2 mm",
+      "machines": [],
+      "materials": [
+        "Composite"
+      ],
+      "diameter_mm": 2.0,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "C200-R2-40",
+      "name": "Fraise composite Ø 2 mm",
+      "machines": [],
+      "materials": [
+        "Composite"
+      ],
+      "diameter_mm": 2.0,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "C200-R1D-40-T",
+      "name": "Fraise composite Ø 2 mm (AIRTOOL)",
+      "machines": [],
+      "materials": [
+        "Composite"
+      ],
+      "diameter_mm": 2.0,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "M060-R2-32",
+      "name": "Fraise métal (cocr / titane selon machine) Ø 0.6 mm",
+      "machines": [],
+      "materials": [
+        "Métal (CoCr / titane selon machine)"
+      ],
+      "diameter_mm": 0.6,
+      "length_mm": 32,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "M060-R2-35",
+      "name": "Fraise métal (cocr / titane selon machine) Ø 0.6 mm",
+      "machines": [],
+      "materials": [
+        "Métal (CoCr / titane selon machine)"
+      ],
+      "diameter_mm": 0.6,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "M100-R2-32",
+      "name": "Fraise métal (cocr / titane selon machine) Ø 1 mm",
+      "machines": [],
+      "materials": [
+        "Métal (CoCr / titane selon machine)"
+      ],
+      "diameter_mm": 1.0,
+      "length_mm": 32,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "M100-R2-35",
+      "name": "Fraise métal (cocr / titane selon machine) Ø 1 mm",
+      "machines": [],
+      "materials": [
+        "Métal (CoCr / titane selon machine)"
+      ],
+      "diameter_mm": 1.0,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "M200-R4-32",
+      "name": "Fraise métal (cocr / titane selon machine) Ø 2 mm",
+      "machines": [],
+      "materials": [
+        "Métal (CoCr / titane selon machine)"
+      ],
+      "diameter_mm": 2.0,
+      "length_mm": 32,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "M200-R4-35",
+      "name": "Fraise métal (cocr / titane selon machine) Ø 2 mm",
+      "machines": [],
+      "materials": [
+        "Métal (CoCr / titane selon machine)"
+      ],
+      "diameter_mm": 2.0,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "M120-T2-32",
+      "name": "Fraise métal (cocr / titane selon machine) Ø 1.2 mm",
+      "machines": [],
+      "materials": [
+        "Métal (CoCr / titane selon machine)"
+      ],
+      "diameter_mm": 1.2,
+      "length_mm": 32,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "M120-T2-35",
+      "name": "Fraise métal (cocr / titane selon machine) Ø 1.2 mm",
+      "machines": [],
+      "materials": [
+        "Métal (CoCr / titane selon machine)"
+      ],
+      "diameter_mm": 1.2,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "U030-R2-35",
+      "name": "Fraise universelle Ø 0.3 mm",
+      "machines": [],
+      "materials": [
+        "Universelle"
+      ],
+      "diameter_mm": 0.3,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "U030-R2-40",
+      "name": "Fraise universelle Ø 0.3 mm",
+      "machines": [],
+      "materials": [
+        "Universelle"
+      ],
+      "diameter_mm": 0.3,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "U050-F2-35",
+      "name": "Fraise universelle Ø 0.5 mm",
+      "machines": [],
+      "materials": [
+        "Universelle"
+      ],
+      "diameter_mm": 0.5,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "U050-F2-40",
+      "name": "Fraise universelle Ø 0.5 mm",
+      "machines": [],
+      "materials": [
+        "Universelle"
+      ],
+      "diameter_mm": 0.5,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "U060-R2-35",
+      "name": "Fraise universelle Ø 0.6 mm",
+      "machines": [],
+      "materials": [
+        "Universelle"
+      ],
+      "diameter_mm": 0.6,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "U060-R2-40",
+      "name": "Fraise universelle Ø 0.6 mm",
+      "machines": [],
+      "materials": [
+        "Universelle"
+      ],
+      "diameter_mm": 0.6,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "U120-F2-35",
+      "name": "Fraise universelle Ø 1.2 mm",
+      "machines": [],
+      "materials": [
+        "Universelle"
+      ],
+      "diameter_mm": 1.2,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "U120-F2-40",
+      "name": "Fraise universelle Ø 1.2 mm",
+      "machines": [],
+      "materials": [
+        "Universelle"
+      ],
+      "diameter_mm": 1.2,
+      "length_mm": 40,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "G060-R-35",
+      "name": "Fraise vitrocéramique Ø 0.6 mm",
+      "machines": [],
+      "materials": [
+        "Vitrocéramique"
+      ],
+      "diameter_mm": 0.6,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "G060-T-35",
+      "name": "Fraise vitrocéramique Ø 0.6 mm",
+      "machines": [],
+      "materials": [
+        "Vitrocéramique"
+      ],
+      "diameter_mm": 0.6,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "G100-R-35",
+      "name": "Fraise vitrocéramique Ø 1 mm",
+      "machines": [],
+      "materials": [
+        "Vitrocéramique"
+      ],
+      "diameter_mm": 1.0,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "G120-T-35",
+      "name": "Fraise vitrocéramique Ø 1.2 mm",
+      "machines": [],
+      "materials": [
+        "Vitrocéramique"
+      ],
+      "diameter_mm": 1.2,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    },
+    {
+      "reference": "G240-R-35",
+      "name": "Fraise vitrocéramique Ø 2.4 mm",
+      "machines": [],
+      "materials": [
+        "Vitrocéramique"
+      ],
+      "diameter_mm": 2.4,
+      "length_mm": 35,
+      "compatibility_status": "À confirmer auprès de vhf"
+    }
+  ]
+}
