@@ -1,104 +1,117 @@
 {
-  "version": "v2.7",
+  "version": "v2.8-preliminaire",
   "items": [
     {
-      "reference": "2880",
-      "name": "Pince de serrage 3 mm",
+      "reference": "232512",
+      "name": "Spindle service set xMILL",
+      "machines": [],
+      "category": "Pièce / accessoire",
+      "compatibility_status": "À confirmer avec le numéro de série"
+    },
+    {
+      "reference": "261994",
+      "name": "Pince 3 mm E4 / E5",
       "machines": [
         "E4",
         "E5"
       ],
-      "category": "Maintenance",
-      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
+      "category": "Pièce / accessoire",
+      "compatibility_status": "À confirmer avec le numéro de série"
     },
     {
-      "reference": "30814",
-      "name": "Kit de maintenance",
+      "reference": "240238",
+      "name": "Pince 3 mm Z4 / R5 / N4+",
       "machines": [
-        "E3"
-      ],
-      "category": "Maintenance",
-      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
-    },
-    {
-      "reference": "30501",
-      "name": "Broche SFN+ 400P",
-      "machines": [
+        "Z4",
+        "R5",
         "N4+"
       ],
-      "category": "Maintenance",
-      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
+      "category": "Pièce / accessoire",
+      "compatibility_status": "À confirmer avec le numéro de série"
     },
     {
-      "reference": "1888",
-      "name": "Protection capteur de dépression",
-      "machines": [
-        "K5"
-      ],
-      "category": "Maintenance",
-      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
+      "reference": "249039",
+      "name": "Tec Liquid Pro",
+      "machines": [],
+      "category": "Pièce / accessoire",
+      "compatibility_status": "À confirmer avec le numéro de série"
     },
     {
-      "reference": "1728",
-      "name": "Pince de serrage 3 mm",
-      "machines": [
-        "K5",
-        "K5+",
-        "S5"
-      ],
-      "category": "Maintenance",
-      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
+      "reference": "255457",
+      "name": "Tec Powder",
+      "machines": [],
+      "category": "Pièce / accessoire",
+      "compatibility_status": "À confirmer avec le numéro de série"
     },
     {
-      "reference": "1785",
-      "name": "Blocs d’étalonnage",
-      "machines": [
-        "N4+"
-      ],
-      "category": "Maintenance",
-      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
+      "reference": "249367",
+      "name": "Kit de filtres",
+      "machines": [],
+      "category": "Pièce / accessoire",
+      "compatibility_status": "À confirmer avec le numéro de série"
     },
     {
-      "reference": "30687",
-      "name": "Kit de maintenance",
-      "machines": [
-        "E4"
-      ],
-      "category": "Maintenance",
-      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
-    },
-    {
-      "reference": "312761",
-      "name": "Kit de maintenance",
+      "reference": "261924",
+      "name": "Porte-bloc E5",
       "machines": [
         "E5"
       ],
-      "category": "Maintenance",
-      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
+      "category": "Pièce / accessoire",
+      "compatibility_status": "À confirmer avec le numéro de série"
     },
     {
-      "reference": "312787",
-      "name": "Clé dynamométrique 0,9 Nm",
+      "reference": "249945",
+      "name": "Porte-abutment R5 Medentika",
       "machines": [
-        "K5",
-        "K5+",
-        "N4+",
-        "S5",
-        "R5",
-        "Z4"
-      ],
-      "category": "Maintenance",
-      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
-    },
-    {
-      "reference": "1730B",
-      "name": "Kit de service de broche",
-      "machines": [
-        "K5",
         "R5"
       ],
-      "category": "Maintenance",
-      "source": "https://shop.vhf.com/product-category/cat-service-maintenance-parts/"
+      "category": "Pièce / accessoire",
+      "compatibility_status": "À confirmer avec le numéro de série"
+    },
+    {
+      "reference": "249079",
+      "name": "Porte-abutment S1 / S2 / S5 / K5 / K5+ Medentika",
+      "machines": [
+        "S1",
+        "S2",
+        "S5",
+        "K5",
+        "K5+"
+      ],
+      "category": "Pièce / accessoire",
+      "compatibility_status": "À confirmer avec le numéro de série"
+    },
+    {
+      "reference": "682000 0012",
+      "name": "Tuyau d’aspiration",
+      "machines": [],
+      "category": "Pièce / accessoire",
+      "compatibility_status": "À confirmer avec le numéro de série"
+    },
+    {
+      "reference": "232477",
+      "name": "Ébauche de calibration 10 mm",
+      "machines": [],
+      "category": "Pièce / accessoire",
+      "compatibility_status": "À confirmer avec le numéro de série"
+    },
+    {
+      "reference": "232505",
+      "name": "Pince 3 mm Z4 / R5 / N4+ (ancienne référence indiquée)",
+      "machines": [
+        "Z4",
+        "R5",
+        "N4+"
+      ],
+      "category": "Pièce / accessoire",
+      "compatibility_status": "À confirmer avec le numéro de série"
+    },
+    {
+      "reference": "249398",
+      "name": "Raccord réservoir liquide de refroidissement",
+      "machines": [],
+      "category": "Pièce / accessoire",
+      "compatibility_status": "À confirmer avec le numéro de série"
     }
   ]
 }
