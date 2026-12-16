@@ -1,5 +1,5 @@
 {
-  "version": "v2.8-preliminaire",
+  "version": "v2.8-hs",
   "items": [
     {
       "reference": "P100-R1-35",
@@ -10,7 +10,9 @@
       ],
       "diameter_mm": 1.0,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8467",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "P100-R1-40",
@@ -21,7 +23,9 @@
       ],
       "diameter_mm": 1.0,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8472",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "P200-R1-35",
@@ -32,7 +36,9 @@
       ],
       "diameter_mm": 2.0,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8468",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "P200-R1-40",
@@ -43,7 +49,9 @@
       ],
       "diameter_mm": 2.0,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8473",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "P100-R2-35",
@@ -54,7 +62,9 @@
       ],
       "diameter_mm": 1.0,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8469",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "P100-R2-40",
@@ -65,7 +75,9 @@
       ],
       "diameter_mm": 1.0,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8474",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "P200-R2-35",
@@ -76,7 +88,9 @@
       ],
       "diameter_mm": 2.0,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8470",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "P200-R2-40",
@@ -87,7 +101,9 @@
       ],
       "diameter_mm": 2.0,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8475",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "P250-F1-35",
@@ -98,7 +114,9 @@
       ],
       "diameter_mm": 2.5,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8471",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "P250-F1-40",
@@ -109,7 +127,9 @@
       ],
       "diameter_mm": 2.5,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8476",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "P250-F1-40-T",
@@ -120,7 +140,9 @@
       ],
       "diameter_mm": 2.5,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": null,
+      "henry_schein_reference_status": "Non renseignée dans le devis fourni"
     },
     {
       "reference": "P140-R1-60",
@@ -133,7 +155,9 @@
       ],
       "diameter_mm": 1.4,
       "length_mm": 60,
-      "compatibility_status": "E3 mentionnée dans le catalogue"
+      "compatibility_status": "E3 mentionnée dans le catalogue",
+      "henry_schein_reference": null,
+      "henry_schein_reference_status": "Non renseignée dans le devis fourni"
     },
     {
       "reference": "P300-R2-60",
@@ -146,7 +170,9 @@
       ],
       "diameter_mm": 3.0,
       "length_mm": 60,
-      "compatibility_status": "E3 mentionnée dans le catalogue"
+      "compatibility_status": "E3 mentionnée dans le catalogue",
+      "henry_schein_reference": null,
+      "henry_schein_reference_status": "Non renseignée dans le devis fourni"
     },
     {
       "reference": "Z100-R2-35",
@@ -157,7 +183,9 @@
       ],
       "diameter_mm": 1.0,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": null,
+      "henry_schein_reference_status": "Non renseignée dans le devis fourni"
     },
     {
       "reference": "Z100-R2-40",
@@ -168,7 +196,9 @@
       ],
       "diameter_mm": 1.0,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8483",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "Z200-R3-35",
@@ -179,7 +209,9 @@
       ],
       "diameter_mm": 2.0,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": null,
+      "henry_schein_reference_status": "Non renseignée dans le devis fourni"
     },
     {
       "reference": "Z200-R3-40",
@@ -190,7 +222,9 @@
       ],
       "diameter_mm": 2.0,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8484",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "Z060-R2D-35",
@@ -201,7 +235,9 @@
       ],
       "diameter_mm": 0.6,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8479",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "Z060-R2D-40",
@@ -212,7 +248,9 @@
       ],
       "diameter_mm": 0.6,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": null,
+      "henry_schein_reference_status": "Non renseignée dans le devis fourni"
     },
     {
       "reference": "Z100-R2D-35",
@@ -223,7 +261,9 @@
       ],
       "diameter_mm": 1.0,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8480",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "Z100-R2D-40",
@@ -234,7 +274,9 @@
       ],
       "diameter_mm": 1.0,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": null,
+      "henry_schein_reference_status": "Non renseignée dans le devis fourni"
     },
     {
       "reference": "Z200-R3D-35",
@@ -245,7 +287,9 @@
       ],
       "diameter_mm": 2.0,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8481",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "Z200-R3D-40",
@@ -256,7 +300,9 @@
       ],
       "diameter_mm": 2.0,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": null,
+      "henry_schein_reference_status": "Non renseignée dans le devis fourni"
     },
     {
       "reference": "Z120-F2D-35",
@@ -267,7 +313,9 @@
       ],
       "diameter_mm": 1.2,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8482",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "Z120-F2D-40",
@@ -278,7 +326,9 @@
       ],
       "diameter_mm": 1.2,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8488",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "Z200-R3D-40-T",
@@ -289,7 +339,9 @@
       ],
       "diameter_mm": 2.0,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": null,
+      "henry_schein_reference_status": "Non renseignée dans le devis fourni"
     },
     {
       "reference": "C100-R1D-35",
@@ -300,7 +352,9 @@
       ],
       "diameter_mm": 1.0,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8489",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "C100-R1D-40",
@@ -311,7 +365,9 @@
       ],
       "diameter_mm": 1.0,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8494",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "C200-R1D-35",
@@ -322,7 +378,9 @@
       ],
       "diameter_mm": 2.0,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8491",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "C200-R1D-40",
@@ -333,7 +391,9 @@
       ],
       "diameter_mm": 2.0,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8496",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "C100-R2-35",
@@ -344,7 +404,9 @@
       ],
       "diameter_mm": 1.0,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8490",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "C100-R2-40",
@@ -355,7 +417,9 @@
       ],
       "diameter_mm": 1.0,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8495",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "C200-R2-35",
@@ -366,7 +430,9 @@
       ],
       "diameter_mm": 2.0,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8492",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "C200-R2-40",
@@ -377,7 +443,9 @@
       ],
       "diameter_mm": 2.0,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8497",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "C200-R1D-40-T",
@@ -388,7 +456,9 @@
       ],
       "diameter_mm": 2.0,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": null,
+      "henry_schein_reference_status": "Non renseignée dans le devis fourni"
     },
     {
       "reference": "M060-R2-32",
@@ -399,7 +469,9 @@
       ],
       "diameter_mm": 0.6,
       "length_mm": 32,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8499",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "M060-R2-35",
@@ -410,7 +482,9 @@
       ],
       "diameter_mm": 0.6,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8503",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "M100-R2-32",
@@ -421,7 +495,9 @@
       ],
       "diameter_mm": 1.0,
       "length_mm": 32,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8500",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "M100-R2-35",
@@ -432,7 +508,9 @@
       ],
       "diameter_mm": 1.0,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8504",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "M200-R4-32",
@@ -443,7 +521,9 @@
       ],
       "diameter_mm": 2.0,
       "length_mm": 32,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8501",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "M200-R4-35",
@@ -454,7 +534,9 @@
       ],
       "diameter_mm": 2.0,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8505",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "M120-T2-32",
@@ -465,7 +547,9 @@
       ],
       "diameter_mm": 1.2,
       "length_mm": 32,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8502",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "M120-T2-35",
@@ -476,7 +560,9 @@
       ],
       "diameter_mm": 1.2,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8506",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "U030-R2-35",
@@ -487,7 +573,9 @@
       ],
       "diameter_mm": 0.3,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8459",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "U030-R2-40",
@@ -498,7 +586,9 @@
       ],
       "diameter_mm": 0.3,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8463",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "U050-F2-35",
@@ -509,7 +599,9 @@
       ],
       "diameter_mm": 0.5,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8460",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "U050-F2-40",
@@ -520,7 +612,9 @@
       ],
       "diameter_mm": 0.5,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8464",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "U060-R2-35",
@@ -531,7 +625,9 @@
       ],
       "diameter_mm": 0.6,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8461",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "U060-R2-40",
@@ -542,7 +638,9 @@
       ],
       "diameter_mm": 0.6,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8465",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "U120-F2-35",
@@ -553,7 +651,9 @@
       ],
       "diameter_mm": 1.2,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8462",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "U120-F2-40",
@@ -564,7 +664,9 @@
       ],
       "diameter_mm": 1.2,
       "length_mm": 40,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8466",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "G060-R-35",
@@ -575,7 +677,9 @@
       ],
       "diameter_mm": 0.6,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8507",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "G060-T-35",
@@ -586,7 +690,9 @@
       ],
       "diameter_mm": 0.6,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8510",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "G100-R-35",
@@ -597,7 +703,9 @@
       ],
       "diameter_mm": 1.0,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8508",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "G120-T-35",
@@ -608,7 +716,9 @@
       ],
       "diameter_mm": 1.2,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8511",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     },
     {
       "reference": "G240-R-35",
@@ -619,7 +729,9 @@
       ],
       "diameter_mm": 2.4,
       "length_mm": 35,
-      "compatibility_status": "À confirmer auprès de vhf"
+      "compatibility_status": "À confirmer auprès de vhf",
+      "henry_schein_reference": "897-8509",
+      "henry_schein_reference_status": "Relevée sur devis Henry Schein"
     }
   ]
 }
