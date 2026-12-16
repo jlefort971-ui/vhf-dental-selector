@@ -1,1 +1,76 @@
-const $=s=>document.querySelector(s),make=(tag,text,cls)=>{let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};let machines=[],parts=[],tools=[],compared=new Set();const materials=['Zircone','Disilicate de lithium (type e.max)','Céramiques feldspathiques et hybrides','PMMA','Métaux et alliages (usinage)','Chrome-Cobalt (Cr-Co)','Titane','Frittage laser (hors usinage vhf)'];materials.forEach((m,i)=>{let l=make('label',undefined,'check'),c=make('input');c.type='checkbox';c.value=i;c.className='mat';c.addEventListener('change',render);l.append(c,document.createTextNode(m));$('#materials').append(l)});function description(m){let c=make('article',undefined,'card');c.append(make('h3','vhf '+m.id),make('p','Usinage : '+m.mode),make('p','Axes : '+m.axes),make('p','Capacité / formats : '+m.formats),make('p','Nombre d’outils : '+m.tools),make('p','Automatisation : '+(m.automation||'Non renseignée')),make('p','Matériaux : '+m.materials),make('p','Puissance de broche : '+(m.power||'Non renseignée')),make('p','Air comprimé : '+m.air,'muted'));let b=make('button',compared.has(m.id)?'Retirer du comparateur':'Comparer');b.addEventListener('click',()=>{if(compared.has(m.id))compared.delete(m.id);else if(compared.size<3)compared.add(m.id);else return alert('Maximum 3 machines');render()});c.append(b);return c}function matches(m,i){let t=m.materials.toLowerCase();return [()=>t.includes('zircone'),()=>t.includes('vitroceramique'),()=>t.includes('composite'),()=>t.includes('pmma'),()=>t.includes('cocr')||t.includes('titane'),()=>t.includes('cocr'),()=>t.includes('titane'),()=>false][i]()}function render(){let wanted=[...document.querySelectorAll('.mat:checked')].map(x=>+x.value),r=$('#results');r.replaceChildren();if(wanted.includes(7))r.append(make('p','Le frittage laser n’est pas une fonction de ces usineuses.','warning'));let relevant=wanted.filter(x=>x!==7);if(!relevant.length)r.append(make('p','Cochez au moins un matériau usinable.'));else{let ranked=machines.filter(m=>m.id!=='E3').map(m=>{let covered=relevant.filter(i=>matches(m,i)).length;let score=covered*100+(m.formats.toLowerCase().includes($('#format').value.toLowerCase())?10:0)+($('#auto').checked&&m.automation.toLowerCase().includes('blocs')?15:0)+($('#practice').value==='cabinet'&&['E4','Z4'].includes(m.id)?15:0);return{m,covered,score}}).sort((a,b)=>Number(b.covered===relevant.length)-Number(a.covered===relevant.length)||b.score-a.score);if(ranked[0].covered<relevant.length)r.append(make('p','Aucune machine ne couvre avec certitude tous les matériaux sélectionnés.','warning'));ranked.slice(0,4).forEach((x,i)=>{if(i===0)r.append(make('h3','Première orientation'));r.append(description(x.m))})}$('#catalogCards').replaceChildren(...machines.map(description));$('#compareCards').replaceChildren(...machines.filter(m=>compared.has(m.id)).map(description))}function renderParts(){let m=$('#partMachine').value,q=$('#partSearch').value.toLowerCase();$('#partCards').replaceChildren(...parts.filter(p=>(!m||p.machines.includes(m))&&(p.name+' '+p.reference).toLowerCase().includes(q)).map(p=>{let c=make('article',undefined,'card');c.append(make('h3',p.name),make('p','Référence : '+p.reference),make('p','Machines : '+p.machines.join(', '),'muted'));return c}))}function renderTools(){let q=$('#toolSearch').value.toLowerCase();$('#toolCards').replaceChildren(...tools.filter(t=>(t.name+' '+t.reference).toLowerCase().includes(q)).map(t=>{let c=make('article',undefined,'card');c.append(make('h3',t.name),make('p','Référence : '+t.reference));return c}))}document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['selector','catalogue','comparateur','fraises','pieces'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==b.dataset.tab))}));['practice','format','auto'].forEach(id=>$('#'+id).addEventListener('change',render));$('#print').addEventListener('click',()=>window.print());$('#partSearch').addEventListener('input',renderParts);$('#toolSearch').addEventListener('input',renderTools);function serialRefresh(){let m=$('#partMachine').value;$('#serial').disabled=!m;$('#serial').value=m?localStorage.getItem('vhf-serial-'+m)||'':'';$('#serialStatus').textContent=m?'Enregistrement local uniquement ; compatibilité non garantie.':'Sélectionnez un modèle pour associer un numéro de série.';renderParts()}$('#partMachine').addEventListener('change',serialRefresh);$('#saveSerial').addEventListener('click',()=>{let m=$('#partMachine').value;if(!m)return;let v=$('#serial').value.trim();if(v)localStorage.setItem('vhf-serial-'+m,v);else localStorage.removeItem('vhf-serial-'+m);$('#serialStatus').textContent='Enregistré sur cet appareil.'});$('#clearSerial').addEventListener('click',()=>{let m=$('#partMachine').value;if(m)localStorage.removeItem('vhf-serial-'+m);serialRefresh()});Promise.all(['machines.json','parts.json','tools.json'].map(f=>fetch('./'+f+'?v=27',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(f);return r.json()}))).then(([m,p,t])=>{machines=m;parts=p.items;tools=t.items;m.forEach(x=>{let o=make('option',x.id);o.value=x.id;$('#partMachine').append(o)});render();serialRefresh();renderTools()}).catch(()=>{$('#results').textContent='Données indisponibles. Vérifiez que les fichiers JSON sont publiés avec le site.'});if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+const $ = s => document.querySelector(s);
+
+const make = (tag, text, cls) => {
+  let e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+};
+
+let machines = [];
+let parts = [];
+let tools = [];
+let compared = new Set();
+
+const materials = [
+  'Zircone',
+  'Disilicate de lithium (type e.max)',
+  'Céramiques feldspathiques et hybrides',
+  'PMMA',
+  'Métaux et alliages (usinage)',
+  'Chrome-Cobalt (Cr-Co)',
+  'Titane',
+  'Frittage laser (hors usinage vhf)'
+];
+
+materials.forEach((m, i) => {
+  let l = make('label', undefined, 'check');
+  let c = make('input');
+
+  c.type = 'checkbox';
+  c.value = i;
+  c.className = 'mat';
+  c.addEventListener('change', render);
+
+  l.append(c, document.createTextNode(m));
+  $('#materials').append(l);
+});
+
+function description(m) {
+  let c = make('article', undefined, 'card');
+
+  c.append(
+    make('h3', 'vhf ' + m.id),
+    make('p', 'Usinage : ' + m.mode),
+    make('p', 'Axes : ' + m.axes),
+    make('p', 'Capacité / formats : ' + m.formats),
+    make('p', 'Nombre d’outils : ' + m.tools),
+    make('p', 'Automatisation : ' + (m.automation || 'Non renseignée')),
+    make('p', 'Matériaux : ' + m.materials),
+    make('p', 'Puissance de broche : ' + (m.power || 'Non renseignée')),
+    make('p', 'Air comprimé : ' + m.air, 'muted')
+  );
+
+  let b = make(
+    'button',
+    compared.has(m.id) ? 'Retirer du comparateur' : 'Comparer'
+  );
+
+  b.addEventListener('click', () => {
+    if (compared.has(m.id)) {
+      compared.delete(m.id);
+    } else if (compared.size < 3) {
+      compared.add(m.id);
+    } else {
+      return alert('Maximum 3 machines');
+    }
+
+    render();
+  });
+
+  c.append(b);
+  return c;
+}
+
+function matches(m, i) {
+  let t = m.materials.toLower
