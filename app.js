@@ -63,7 +63,7 @@ function renderTools() {
   const filtered=tools.filter(t=>[t.name,t.reference,t.henry_schein_reference,...(t.materials||[]),...(t.machines||[])].filter(Boolean).join(' ').toLowerCase().includes(q));
   $('#toolCards').replaceChildren(...filtered.map(t=>{
     const c=make('article',undefined,'card');
-    c.append(make('h3',t.name||'Fraise'),make('p','Référence vhf : '+(t.reference||'Non renseignée')),make('p','Référence Henry Schein : '+(t.henry_schein_reference||'Non renseignée')),make('p','Matériaux : '+((t.materials||[]).join(', ')||'Non renseignés'),'muted'),make('p','Machines : '+((t.machines||[]).join(', ')||'Compatibilité à confirmer'),'muted'));
+    c.append(make('h3',t.name||'Fraise'),make('p','Référence vhf : '+(t.reference||'Non renseignée')),make('p','Ref HSF : '+(t.henry_schein_reference||'Non renseignée')),make('p','Matériaux : '+((t.materials||[]).join(', ')||'Non renseignés'),'muted'),make('p','Machines : '+((t.machines||[]).join(', ')||'Compatibilité à confirmer'),'muted'));
     return c;
   }));
 }
