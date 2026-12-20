@@ -6,7 +6,7 @@
    ================================================================= */
 
 // Changer ce nom à chaque nouvelle version pour forcer la mise à jour du cache
-const CACHE_NAME = 'vhf-v30';
+const CACHE_NAME = 'vhf-v32';
 
 // Fichiers mis en cache dès l'installation
 const APP_FILES = [
@@ -18,6 +18,11 @@ const APP_FILES = [
   './parts.json',
   './tools.json',
   './icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png',
+  './icons/favicon-32.png',
   './manifest.webmanifest'
 ];
 
