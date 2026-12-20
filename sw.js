@@ -6,7 +6,7 @@
    ================================================================= */
 
 // Changer ce nom à chaque nouvelle version pour forcer la mise à jour du cache
-const CACHE_NAME = 'vhf-v32';
+const CACHE_NAME = 'vhf-v33';
 
 // Fichiers mis en cache dès l'installation
 const APP_FILES = [

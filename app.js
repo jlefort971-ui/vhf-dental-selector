@@ -19,7 +19,8 @@
      15. Vue Favoris
      16. Vue Liste de commande
      17. Palette de recherche (Ctrl + K)
-     18. Chargement des données et démarrage
+     18. Fenêtre d'installation (écran d'accueil du smartphone)
+     19. Chargement des données et démarrage
    ================================================================= */
 
 'use strict';
@@ -37,6 +38,7 @@ const STORAGE = {
   cartInfo: 'vhf3-cart-info',
   theme: 'vhf3-theme',
   drawer: 'vhf3-drawer',
+  installPopup: 'vhf3-install-popup',
   serialPrefix: 'vhf-serial-'   // même clé qu'en V2 : les numéros déjà saisis sont conservés
 };
 
@@ -298,7 +300,9 @@ const ICON_PATHS = {
   share:    '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
   printer:  '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',
   download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
-  arrow:    '<path d="M5 12h14M13 6l6 6-6 6"/>'
+  arrow:    '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  iosShare: '<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/>',
+  addSquare:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>'
 };
 
 // Retourne le code SVG d'une icône
@@ -1422,7 +1426,93 @@ function bindPalette() {
 
 
 /* =================================================================
-   18. CHARGEMENT DES DONNÉES ET DÉMARRAGE
+   18. FENÊTRE D'INSTALLATION (écran d'accueil du smartphone)
+   S'affiche à chaque ouverture sur téléphone, sauf si :
+     - l'application est déjà installée (ouverte depuis l'écran d'accueil) ;
+     - l'utilisateur a coché « Ne plus afficher cette fenêtre ».
+   ================================================================= */
+
+// Événement fourni par Chrome (Android) pour proposer l'installation directe
+let installRequest = null;
+
+// iPhone / iPad ? (les iPad récents se présentent comme un Mac tactile)
+function isIOS() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+// Téléphone ou tablette ?
+function isMobile() {
+  return isIOS() || /android|mobile/i.test(navigator.userAgent);
+}
+
+// Vrai si l'app est déjà ouverte depuis l'écran d'accueil (mode application)
+function isInstalled() {
+  return window.matchMedia('(display-mode: standalone)').matches
+    || navigator.standalone === true;
+}
+
+// Affiche la fenêtre si c'est utile
+function offerInstall() {
+  if (!isMobile() || isInstalled()) return;
+  if (readStorage(STORAGE.installPopup, '') === 'hidden') return;
+
+  // On montre uniquement les étapes du bon téléphone
+  $('#stepsIOS').hidden = !isIOS();
+  $('#stepsAndroid').hidden = isIOS();
+
+  const dialog = $('#install');
+  if (typeof dialog.showModal === 'function') dialog.showModal();
+  else dialog.setAttribute('open', '');
+}
+
+// Ferme la fenêtre et retient le choix de la case à cocher
+function closeInstall() {
+  if ($('#installNeverAgain').checked) writeStorage(STORAGE.installPopup, 'hidden');
+
+  const dialog = $('#install');
+  if (typeof dialog.close === 'function') dialog.close();
+  else dialog.removeAttribute('open');
+}
+
+function bindInstall() {
+  // Chrome (Android) prévient quand l'installation directe est possible
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();               // on garde la demande pour notre bouton
+    installRequest = event;
+    $('#installNow').hidden = false;
+  });
+
+  // Bouton « Installer maintenant » : ouvre la fenêtre d'installation de Chrome
+  $('#installNow').addEventListener('click', async () => {
+    if (!installRequest) return;
+    installRequest.prompt();
+    const choice = await installRequest.userChoice;
+    installRequest = null;
+    $('#installNow').hidden = true;
+    if (choice.outcome === 'accepted') {
+      writeStorage(STORAGE.installPopup, 'hidden');
+      closeInstall();
+    }
+  });
+
+  // Une fois installée, on ne propose plus la fenêtre
+  window.addEventListener('appinstalled', () => writeStorage(STORAGE.installPopup, 'hidden'));
+
+  // Bouton « J'ai compris », touche Échap, ou toucher le fond autour
+  $('#installClose').addEventListener('click', closeInstall);
+  $('#install').addEventListener('cancel', event => {
+    event.preventDefault();
+    closeInstall();
+  });
+  $('#install').addEventListener('click', event => {
+    if (event.target === event.currentTarget) closeInstall();
+  });
+}
+
+
+/* =================================================================
+   19. CHARGEMENT DES DONNÉES ET DÉMARRAGE
    ================================================================= */
 
 // Redessine toutes les vues qui dépendent des favoris, du comparateur ou de la liste
@@ -1512,7 +1602,9 @@ async function start() {
   buildMaterialChips();
   readSelectorFromHash();
   bindEvents();
+  bindInstall();
   showView(location.hash.slice(1).split('?')[0] || 'dashboard', { updateHash: false });
+  offerInstall();
 
   // 2. Chargement des catalogues
   try {

@@ -278,6 +278,70 @@
     <p id="paletteStatus" class="palette__status muted small"></p>
   </dialog>
 
+  <!-- ============================================================
+       4. FENÊTRE D'INSTALLATION (écran d'accueil du smartphone)
+       Affichée à l'ouverture sur téléphone. app.js montre la partie
+       iPhone OU la partie Android.
+       ============================================================ -->
+  <dialog class="install glass" id="install" aria-labelledby="installTitle">
+    <div class="install__body">
+
+      <img class="install__icon" src="icons/icon-192.png" alt="" width="72" height="72">
+      <h2 id="installTitle">Installez vhf Dental Selector</h2>
+      <p class="install__intro">
+        Ajoutez l'application sur l'écran d'accueil de votre téléphone :
+        elle s'ouvrira en plein écran, comme une vraie application, et fonctionnera même sans réseau.
+      </p>
+
+      <!-- Étapes pour iPhone / iPad (Safari) -->
+      <ol class="install__steps" id="stepsIOS" hidden>
+        <li>
+          <span class="install__num">1</span>
+          <span>Touchez le bouton <strong>Partager</strong>
+            <span class="install__symbol" data-icon="iosShare"></span>
+            en bas de Safari.</span>
+        </li>
+        <li>
+          <span class="install__num">2</span>
+          <span>Choisissez <strong>« Sur l'écran d'accueil »</strong>
+            <span class="install__symbol" data-icon="addSquare"></span>.</span>
+        </li>
+        <li>
+          <span class="install__num">3</span>
+          <span>Touchez <strong>Ajouter</strong> en haut à droite.</span>
+        </li>
+      </ol>
+
+      <!-- Étapes pour Android (Chrome) -->
+      <ol class="install__steps" id="stepsAndroid" hidden>
+        <li>
+          <span class="install__num">1</span>
+          <span>Touchez le menu <strong>⋮</strong> en haut à droite de Chrome.</span>
+        </li>
+        <li>
+          <span class="install__num">2</span>
+          <span>Choisissez <strong>« Installer l'application »</strong>
+            ou <strong>« Ajouter à l'écran d'accueil »</strong>.</span>
+        </li>
+        <li>
+          <span class="install__num">3</span>
+          <span>Confirmez avec <strong>Installer</strong>.</span>
+        </li>
+      </ol>
+
+      <!-- Installation directe (seulement si le navigateur la propose) -->
+      <button type="button" class="btn btn--primary btn--full" id="installNow" hidden>Installer maintenant</button>
+
+      <!-- Case « ne plus afficher » -->
+      <label class="install__check">
+        <input type="checkbox" id="installNeverAgain">
+        <span>Ne plus afficher cette fenêtre</span>
+      </label>
+
+      <button type="button" class="btn btn--full" id="installClose" autofocus>J'ai compris</button>
+    </div>
+  </dialog>
+
   <!-- Notification temporaire -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
