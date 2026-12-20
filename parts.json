@@ -1,5 +1,5 @@
 {
-  "version": "v2.8-preliminaire",
+  "version": "v3.0",
   "items": [
     {
       "reference": "232512",
@@ -20,9 +20,8 @@
     },
     {
       "reference": "240238",
-      "name": "Pince 3 mm Z4 / R5 / N4+",
+      "name": "Pince 3 mm R5 / N4+",
       "machines": [
-        "Z4",
         "R5",
         "N4+"
       ],
@@ -97,9 +96,8 @@
     },
     {
       "reference": "232505",
-      "name": "Pince 3 mm Z4 / R5 / N4+ (ancienne référence indiquée)",
+      "name": "Pince 3 mm R5 / N4+ (ancienne référence indiquée)",
       "machines": [
-        "Z4",
         "R5",
         "N4+"
       ],

@@ -1,2 +1,281 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#c8102e"><link rel="manifest" href="manifest.webmanifest"><title>vhf Dental Selector V2.7</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#1c2a3d;font:15px system-ui,Arial}header{background:white;border-bottom:1px solid #dbe0e8;padding:16px 4%;display:flex;align-items:center;gap:22px;flex-wrap:wrap}header b{font-size:22px}header b span{color:#c8102e}nav{display:flex;gap:7px;flex-wrap:wrap}button,select,input{font:inherit}button{cursor:pointer;border:1px solid #cbd3df;background:white;color:inherit;padding:10px 13px;border-radius:9px}.active,.primary{background:#c8102e;color:white;border-color:#c8102e}main{max-width:1150px;margin:25px auto;padding:0 15px}h1{margin-bottom:4px}.muted{color:#64748b;font-size:13px}.panel,.card{background:white;border:1px solid #dce1e9;border-radius:13px;padding:17px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.grid .card{margin:0}.layout{display:grid;grid-template-columns:300px 1fr;gap:18px}label{display:block;margin:12px 0}label.check{display:flex;gap:9px}input[type=checkbox]{accent-color:#c8102e}input[type=text],input[type=search],select{width:100%;padding:10px;border:1px solid #cbd3df;border-radius:8px;background:white}.hidden{display:none}.warning{background:#fff5e6;border-left:4px solid #d69b24;padding:12px;border-radius:8px}.badge{background:#ffe9ee;color:#b10c2b;border-radius:20px;padding:4px 9px;font-size:12px}a{color:#b10c2b}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}@media(max-width:750px){.layout{grid-template-columns:1fr}}@media print{header,.actions,aside{display:none}.layout{display:block}}</style></head><body><header><b><span>vhf</span> Dental Selector <small class="badge">V2.7</small></b><nav><button class="active" data-tab="selector">Sélecteur</button><button data-tab="catalogue">Usineuses</button><button data-tab="comparateur">Comparateur</button><button data-tab="fraises">Fraises</button><button data-tab="pieces">Pièces détachées</button></nav></header><main><h1>vhf Dental Selector</h1><p class="muted">Descriptifs techniques issus de votre tableau de gamme vhf.</p><section id="selector"><div class="layout"><aside class="panel"><h2>Votre pratique</h2><label>Activité<select id="practice"><option value="cabinet">Cabinet dentaire</option><option value="labo" selected>Laboratoire</option><option value="centre">Centre de production</option></select></label><label>Format<select id="format"><option value="">Sans préférence</option><option value="Bloc">Bloc</option><option value="Disque">Disque</option></select></label><label class="check"><input type="checkbox" id="auto"> Automatisation prioritaire</label><h3>Matériaux</h3><div id="materials"></div></aside><div class="panel"><h2>Machines recommandées</h2><div id="results"></div><p class="warning">Présélection indicative. Les compatibilités et configurations doivent être confirmées auprès de vhf.</p><button id="print" class="primary">Imprimer / PDF</button></div></div></section><section id="catalogue" class="hidden"><h2>Fiches descriptives des usineuses</h2><div id="catalogCards" class="grid"></div></section><section id="comparateur" class="hidden"><h2>Comparer jusqu’à 3 usineuses</h2><div id="compareCards" class="grid"></div></section><section id="fraises" class="hidden"><h2>Fraises vhf</h2><div class="panel"><label>Recherche<input type="search" id="toolSearch" placeholder="Référence ou nom"></label><div id="toolCards" class="grid"></div><p class="muted">Catalogue partiel. <a href="https://www.vhf.com/en/company/download/" target="_blank" rel="noopener">Documents vhf</a></p></div></section><section id="pieces" class="hidden"><h2>Pièces détachées</h2><div class="panel"><label>Usineuse<select id="partMachine"><option value="">Toutes les machines</option></select></label><label>Numéro de série<input id="serial" type="text" maxlength="80" placeholder="Numéro de série"></label><div class="actions"><button id="saveSerial">Enregistrer sur cet appareil</button><button id="clearSerial">Effacer</button></div><p class="muted" id="serialStatus">Sélectionnez un modèle pour associer un numéro de série.</p><label>Recherche de pièce<input id="partSearch" type="search" placeholder="Nom ou référence"></label><div id="partCards" class="grid"></div><p class="warning">Le numéro de série n’est pas utilisé pour valider la compatibilité des pièces. Vérifiez auprès du SAV vhf.</p></div></section></main><script src="app.js" defer></script>
-<script src="search.js" defer></script></body></html>
+<!doctype html>
+<!--
+  vhf Dental Selector — V3.0
+  Structure de la page :
+    1. Le menu latéral (drawer) à gauche
+    2. La "page" (barre du haut + contenu) qui se pousse vers la droite quand le menu s'ouvre
+    3. La palette de recherche (Ctrl + K) et la notification (toast)
+  Tout le contenu dynamique est généré par app.js à partir des fichiers JSON.
+-->
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c8102e">
+  <meta name="description" content="Sélecteur d'usineuses, fraises et pièces détachées vhf.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>vhf Dental Selector V3.0</title>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       1. MENU LATÉRAL (PUSH DRAWER)
+       ============================================================ -->
+  <aside id="drawer" class="drawer glass" aria-label="Navigation principale">
+
+    <!-- Logo -->
+    <div class="drawer__brand">
+      <span class="brand-logo">vhf</span>
+      <div>
+        <strong>Dental Selector</strong>
+        <small>Version 3.0</small>
+      </div>
+    </div>
+
+    <!-- Liens de navigation : data-view = identifiant de la section à afficher -->
+    <nav class="drawer__nav">
+      <p class="nav-label">Général</p>
+      <button class="nav-item" data-view="dashboard"><span class="icon" data-icon="home"></span>Tableau de bord</button>
+      <button class="nav-item" data-view="selector"><span class="icon" data-icon="sparkles"></span>Sélecteur</button>
+
+      <p class="nav-label">Catalogue</p>
+      <button class="nav-item" data-view="catalogue"><span class="icon" data-icon="cpu"></span>Usineuses</button>
+      <button class="nav-item" data-view="comparateur"><span class="icon" data-icon="columns"></span>Comparateur<span class="nav-badge" id="badgeCompare">0</span></button>
+      <button class="nav-item" data-view="fraises"><span class="icon" data-icon="drill"></span>Fraises</button>
+      <button class="nav-item" data-view="pieces"><span class="icon" data-icon="wrench"></span>Pièces détachées</button>
+
+      <p class="nav-label">Mon espace</p>
+      <button class="nav-item" data-view="favoris"><span class="icon" data-icon="star"></span>Favoris<span class="nav-badge" id="badgeFav">0</span></button>
+      <button class="nav-item" data-view="liste"><span class="icon" data-icon="list"></span>Liste de commande<span class="nav-badge" id="badgeCart">0</span></button>
+    </nav>
+
+    <!-- Bas du menu : thème + état des données -->
+    <div class="drawer__footer">
+      <button id="themeToggle" class="btn btn--ghost btn--block">
+        <span class="icon" data-icon="moon"></span><span id="themeLabel">Mode sombre</span>
+      </button>
+      <p class="muted small" id="dataStatus">Chargement des catalogues…</p>
+    </div>
+  </aside>
+
+
+  <!-- ============================================================
+       2. LA PAGE (poussée par le menu)
+       ============================================================ -->
+  <div id="page" class="page">
+
+    <!-- Barre du haut -->
+    <header class="topbar glass">
+      <button id="drawerToggle" class="icon-btn" aria-controls="drawer" aria-expanded="false" title="Menu">
+        <span class="icon" data-icon="menu"></span>
+      </button>
+      <h1 id="viewTitle">Tableau de bord</h1>
+      <button id="openPalette" class="search-trigger">
+        <span class="icon" data-icon="search"></span>
+        <span class="search-trigger__text">Rechercher une machine, fraise, pièce…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </header>
+
+    <main id="main">
+
+      <!-- ---------- Tableau de bord ---------- -->
+      <section id="view-dashboard" class="view">
+        <div class="hero glass">
+          <div>
+            <p class="eyebrow">vhf Dental Selector</p>
+            <h2>Trouvez la bonne usineuse, la bonne fraise, la bonne pièce.</h2>
+            <p class="muted">Descriptifs techniques issus du tableau de gamme vhf. Présélection indicative, à confirmer auprès de vhf.</p>
+            <div class="actions">
+              <button class="btn btn--primary" data-goto="selector"><span class="icon" data-icon="sparkles"></span>Lancer le sélecteur</button>
+              <button class="btn btn--ghost" data-action="palette"><span class="icon" data-icon="search"></span>Recherche rapide</button>
+            </div>
+          </div>
+        </div>
+        <div id="kpis" class="kpi-grid"></div>
+        <h3 class="section-title">La gamme en un coup d’œil</h3>
+        <div id="rangeStrip" class="range-strip"></div>
+        <h3 class="section-title">Vos favoris récents</h3>
+        <div id="dashFavorites" class="grid"></div>
+      </section>
+
+      <!-- ---------- Sélecteur ---------- -->
+      <section id="view-selector" class="view">
+        <div class="layout">
+          <aside class="panel glass">
+            <h2>Votre pratique</h2>
+
+            <p class="field-label">Activité</p>
+            <div class="segmented" id="practice">
+              <button data-value="cabinet">Cabinet</button>
+              <button data-value="labo">Labo</button>
+              <button data-value="centre">Centre</button>
+            </div>
+
+            <p class="field-label">Format</p>
+            <div class="segmented" id="format">
+              <button data-value="">Indifférent</button>
+              <button data-value="bloc">Bloc</button>
+              <button data-value="disque">Disque</button>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="auto">
+              <span class="switch__track"></span>
+              Automatisation prioritaire
+            </label>
+
+            <p class="field-label">Matériaux à usiner</p>
+            <div id="materials" class="chip-list"></div>
+          </aside>
+
+          <div class="panel glass">
+            <div class="panel__head">
+              <h2>Machines recommandées</h2>
+              <div class="actions">
+                <button id="shareSelector" class="btn btn--ghost btn--sm"><span class="icon" data-icon="share"></span>Partager</button>
+                <button id="printSelector" class="btn btn--ghost btn--sm"><span class="icon" data-icon="printer"></span>Imprimer / PDF</button>
+              </div>
+            </div>
+            <div id="results"></div>
+            <p class="notice">Présélection indicative. Les compatibilités et configurations doivent être confirmées auprès de vhf.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Catalogue des usineuses ---------- -->
+      <section id="view-catalogue" class="view">
+        <div class="toolbar">
+          <div class="segmented" id="catalogueFilter">
+            <button data-value="all">Toutes</button>
+            <button data-value="sec">Sec</button>
+            <button data-value="humide">Humide</button>
+            <button data-value="5">5 axes</button>
+            <button data-value="auto">Chargeur auto</button>
+          </div>
+        </div>
+        <div id="catalogCards" class="grid"></div>
+      </section>
+
+      <!-- ---------- Comparateur ---------- -->
+      <section id="view-comparateur" class="view">
+        <div class="panel glass">
+          <div class="panel__head">
+            <h2>Comparer jusqu’à 3 usineuses</h2>
+            <div class="actions">
+              <select id="compareAdd" class="input input--sm"></select>
+              <label class="switch">
+                <input type="checkbox" id="diffOnly">
+                <span class="switch__track"></span>
+                Différences uniquement
+              </label>
+            </div>
+          </div>
+          <div id="compareTable" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- ---------- Fraises ---------- -->
+      <section id="view-fraises" class="view">
+        <div class="panel glass">
+          <div class="filters">
+            <input type="search" id="toolSearch" class="input" placeholder="Référence vhf, réf. Henry Schein ou nom">
+            <select id="toolDiameter" class="input"></select>
+            <select id="toolLength" class="input"></select>
+          </div>
+          <div id="toolMaterials" class="chip-list"></div>
+          <p id="toolCount" class="muted small"></p>
+        </div>
+        <div id="toolCards" class="grid"></div>
+        <p class="muted small">Catalogue partiel. <a href="https://www.vhf.com/en/company/download/" target="_blank" rel="noopener">Documents vhf ↗</a></p>
+      </section>
+
+      <!-- ---------- Pièces détachées ---------- -->
+      <section id="view-pieces" class="view">
+        <div class="layout">
+          <aside class="panel glass">
+            <h2>Ma machine</h2>
+            <label class="field-label" for="partMachine">Usineuse</label>
+            <select id="partMachine" class="input"></select>
+
+            <label class="field-label" for="serial">Numéro de série</label>
+            <input id="serial" class="input" type="text" maxlength="80" placeholder="Numéro de série">
+            <div class="actions">
+              <button id="saveSerial" class="btn btn--primary btn--sm">Enregistrer</button>
+              <button id="clearSerial" class="btn btn--ghost btn--sm">Effacer</button>
+            </div>
+            <p class="muted small" id="serialStatus"></p>
+            <p class="notice">Le numéro de série n’est pas utilisé pour valider la compatibilité des pièces. Vérifiez auprès du SAV vhf.</p>
+          </aside>
+          <div>
+            <div class="panel glass">
+              <input id="partSearch" class="input" type="search" placeholder="Rechercher une pièce (nom ou référence)">
+            </div>
+            <div id="partCards" class="grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Favoris ---------- -->
+      <section id="view-favoris" class="view">
+        <div id="favCards" class="grid"></div>
+      </section>
+
+      <!-- ---------- Liste de commande ---------- -->
+      <section id="view-liste" class="view">
+        <div class="layout layout--wide-right">
+          <aside class="panel glass">
+            <h2>Informations</h2>
+            <label class="field-label" for="cartClient">Client / cabinet / labo</label>
+            <input id="cartClient" class="input" type="text" maxlength="120" placeholder="Ex. Laboratoire Dupont">
+            <label class="field-label" for="cartNotes">Notes</label>
+            <textarea id="cartNotes" class="input" rows="4" maxlength="1000" placeholder="Numéro de série, délai, remarque…"></textarea>
+            <div class="actions actions--stack">
+              <button id="cartCopy" class="btn btn--ghost"><span class="icon" data-icon="copy"></span>Copier la liste</button>
+              <button id="cartCsv" class="btn btn--ghost"><span class="icon" data-icon="download"></span>Exporter en CSV (Excel)</button>
+              <button id="cartPrint" class="btn btn--primary"><span class="icon" data-icon="printer"></span>Imprimer / PDF</button>
+              <button id="cartClear" class="btn btn--danger"><span class="icon" data-icon="trash"></span>Vider la liste</button>
+            </div>
+          </aside>
+          <div class="panel glass">
+            <h2>Articles</h2>
+            <div id="cartTable" class="table-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Voile cliquable qui referme le menu sur mobile -->
+  <div id="scrim" class="scrim" hidden></div>
+
+
+  <!-- ============================================================
+       3. PALETTE DE RECHERCHE (Ctrl + K)
+       ============================================================ -->
+  <dialog id="palette" class="palette glass" aria-label="Recherche globale">
+    <div class="palette__input">
+      <span class="icon" data-icon="search"></span>
+      <input id="paletteInput" type="search" autocomplete="off" placeholder="Ex. K5+, pinse 3 mm, Z100-R2-40, zirkone…">
+      <kbd>Échap</kbd>
+    </div>
+    <div class="palette__filters segmented" id="paletteType">
+      <button data-value="">Tout</button>
+      <button data-value="machine">Usineuses</button>
+      <button data-value="tool">Fraises</button>
+      <button data-value="part">Pièces</button>
+    </div>
+    <ul id="paletteResults" class="palette__results" role="listbox"></ul>
+    <p id="paletteStatus" class="palette__status muted small"></p>
+  </dialog>
+
+  <!-- Notification temporaire -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

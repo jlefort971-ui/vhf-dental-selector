@@ -1,75 +1,19 @@
 [
   {
-    "id": "K5+",
-    "mode": "Sec",
-    "axes": "5 Axes",
-    "formats": "1 Disque / 3blocs",
-    "tools": "16",
-    "automation": "Outils",
-    "materials": "Composite, PMMA,                             ,Zircone,            , CoCr",
-    "power": "500W",
-    "air": "6 bar : 50 l/min jusqu’à 8 bar : 64 l/min (sans ionisation) · 6 bar : 80 l/min jusqu’à 8 bar : 102 l/min (avec ionisation)Pureté de l’air selon ISO 8573-1:2010",
-    "source": "Tableau Gamme vhf.xlsx"
-  },
-  {
-    "id": "N4+",
-    "mode": "Humide",
-    "axes": "4 Axes",
-    "formats": "3Blocs",
-    "tools": "8",
-    "automation": "Outils",
-    "materials": "Composite, PMMA, Vitroceramique, Zircone, Titane, CoCr",
-    "power": "800W",
-    "air": "4 bar : 25 l/min jusqu’à 8 bar : 45 l/min · Pureté de l’air selon ISO 8573-1:2010",
-    "source": "Tableau Gamme vhf.xlsx"
-  },
-  {
-    "id": "R5",
-    "mode": "Sec/ Humide",
-    "axes": "5 Axes",
-    "formats": "10 Disques/ 60blocs",
-    "tools": "16",
-    "automation": "Outils et blocs/disques",
-    "materials": "Composite, PMMA, Vitroceramique, Zircone, Titane, CoCr",
-    "power": "800W",
-    "air": "6 bar · 100 l/min – 8 bar · 110 l/min · Pureté de l’air selonISO 8573-1:2010",
-    "source": "Tableau Gamme vhf.xlsx"
-  },
-  {
-    "id": "S5",
-    "mode": "Sec/ Humide",
-    "axes": "5 Axes",
-    "formats": "8 Disques / 24 Blocs",
-    "tools": "16",
-    "automation": "Outils et blocs/disques",
-    "materials": "Composite, PMMA, Vitroceramique, Zircone, Titane, CoCr",
-    "power": "600W",
-    "air": "6 bar : 60 l/min jusqu’à 8 bar : 73 l/min · Pureté de l’air selonISO 8573-1:2010",
-    "source": "Tableau Gamme vhf.xlsx"
-  },
-  {
-    "id": "Z4",
-    "mode": "Humide",
-    "axes": "4 Axes",
-    "formats": "1Blocs",
-    "tools": "6",
-    "automation": "Outils et blocs",
-    "materials": "Composite, PMMA, Vitroceramique, Zircone, Titane",
-    "power": "340W",
-    "air": "Ne nécessite pas d’air comprimé",
-    "source": "Tableau Gamme vhf.xlsx"
-  },
-  {
     "id": "E3",
     "mode": "Sec",
     "axes": "3x1",
     "formats": "",
     "tools": "1",
     "automation": "",
-    "materials": "Conception Gouttiere et aligneur",
+    "materials": [
+      "Conception Gouttiere et aligneur"
+    ],
     "power": "",
     "air": "Ne nécessite pas d’air comprimé",
-    "source": "Tableau Gamme vhf.xlsx"
+    "source": "Tableau Gamme vhf.xlsx",
+    "selector": false,
+    "note": "Usineuse dédiée gouttières et aligneurs : exclue du sélecteur de restauration."
   },
   {
     "id": "E4",
@@ -78,7 +22,12 @@
     "formats": "1Blocs",
     "tools": "17",
     "automation": "Outils",
-    "materials": "Composite, PMMA, Vitroceramique, Zircone",
+    "materials": [
+      "Composite",
+      "PMMA",
+      "Vitroceramique",
+      "Zircone"
+    ],
     "power": "800W",
     "air": "Ne nécessite pas d’air comprimé",
     "source": "Tableau Gamme vhf.xlsx"
@@ -90,9 +39,87 @@
     "formats": "1Disque/ 6Blocs",
     "tools": "17",
     "automation": "Outils",
-    "materials": "Composite, PMMA,                            , Zircone",
+    "materials": [
+      "Composite",
+      "PMMA",
+      "Zircone"
+    ],
     "power": "800W",
     "air": "Ne nécessite pas d’air comprimé",
+    "source": "Tableau Gamme vhf.xlsx"
+  },
+  {
+    "id": "K5+",
+    "mode": "Sec",
+    "axes": "5 Axes",
+    "formats": "1 Disque / 3blocs",
+    "tools": "16",
+    "automation": "Outils",
+    "materials": [
+      "Composite",
+      "PMMA",
+      "Zircone",
+      "CoCr"
+    ],
+    "power": "500W",
+    "air": "6 bar : 50 l/min jusqu’à 8 bar : 64 l/min (sans ionisation) · 6 bar : 80 l/min jusqu’à 8 bar : 102 l/min (avec ionisation) · Pureté de l’air selon ISO 8573-1:2010",
+    "source": "Tableau Gamme vhf.xlsx"
+  },
+  {
+    "id": "N4+",
+    "mode": "Humide",
+    "axes": "4 Axes",
+    "formats": "3Blocs",
+    "tools": "8",
+    "automation": "Outils",
+    "materials": [
+      "Composite",
+      "PMMA",
+      "Vitroceramique",
+      "Zircone",
+      "Titane",
+      "CoCr"
+    ],
+    "power": "800W",
+    "air": "4 bar : 25 l/min jusqu’à 8 bar : 45 l/min · Pureté de l’air selon ISO 8573-1:2010",
+    "source": "Tableau Gamme vhf.xlsx"
+  },
+  {
+    "id": "S5",
+    "mode": "Sec/ Humide",
+    "axes": "5 Axes",
+    "formats": "8 Disques / 24 Blocs",
+    "tools": "16",
+    "automation": "Outils et blocs/disques",
+    "materials": [
+      "Composite",
+      "PMMA",
+      "Vitroceramique",
+      "Zircone",
+      "Titane",
+      "CoCr"
+    ],
+    "power": "600W",
+    "air": "6 bar : 60 l/min jusqu’à 8 bar : 73 l/min · Pureté de l’air selon ISO 8573-1:2010",
+    "source": "Tableau Gamme vhf.xlsx"
+  },
+  {
+    "id": "R5",
+    "mode": "Sec/ Humide",
+    "axes": "5 Axes",
+    "formats": "10 Disques/ 60blocs",
+    "tools": "16",
+    "automation": "Outils et blocs/disques",
+    "materials": [
+      "Composite",
+      "PMMA",
+      "Vitroceramique",
+      "Zircone",
+      "Titane",
+      "CoCr"
+    ],
+    "power": "800W",
+    "air": "6 bar · 100 l/min – 8 bar · 110 l/min · Pureté de l’air selon ISO 8573-1:2010",
     "source": "Tableau Gamme vhf.xlsx"
   }
 ]
