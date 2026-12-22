@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  vhf Dental Selector — V3.0
+  vhf Dental Selector — V3.1
   Structure de la page :
     1. Le menu latéral (drawer) à gauche
     2. La "page" (barre du haut + contenu) qui se pousse vers la droite quand le menu s'ouvre
@@ -21,7 +21,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="vhf Selector">
   <link rel="stylesheet" href="styles.css">
-  <title>vhf Dental Selector V3.0</title>
+  <!-- Habillage Liquid Glass : à l'écran seulement, pas à l'impression -->
+  <link rel="stylesheet" href="liquid.css" media="screen">
+  <title>vhf Dental Selector V3.1</title>
 </head>
 
 <body>
@@ -36,7 +38,7 @@
       <img class="brand-logo" src="icon.svg" alt="">
       <div>
         <strong>Dental Selector</strong>
-        <small>Version 3.0</small>
+        <small>Version 3.1</small>
       </div>
     </div>
 
@@ -195,7 +197,7 @@
           <p id="toolCount" class="muted small"></p>
         </div>
         <div id="toolCards" class="grid"></div>
-        <p class="muted small">Catalogue partiel. <a href="https://www.vhf.com/en/company/download/" target="_blank" rel="noopener">Documents vhf ↗</a></p>
+        <p class="muted small">Schémas de fraises à l’échelle pour le diamètre et la longueur ; forme indicative. Catalogue partiel. <a href="https://www.vhf.com/en/company/download/" target="_blank" rel="noopener">Documents vhf ↗</a></p>
       </section>
 
       <!-- ---------- Pièces détachées ---------- -->

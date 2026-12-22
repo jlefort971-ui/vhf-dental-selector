@@ -1,5 +1,5 @@
 /* =================================================================
-   vhf Dental Selector — V3.0 — Feuille de style
+   vhf Dental Selector — V3.1 — Feuille de style
    Style "glassy SaaS" : panneaux translucides floutés sur un fond
    dégradé, coins arrondis, ombres douces.
    Sommaire :
@@ -466,6 +466,11 @@ main {
   grid-template-columns: 320px 1fr;
   gap: 16px;
   align-items: start;
+}
+
+/* Une colonne ne dépasse jamais l'écran : les tableaux larges défilent dans leur cadre */
+.layout > * {
+  min-width: 0;
 }
 
 /* Boutons */
@@ -1018,6 +1023,31 @@ td.is-diff {
   font-size: 15px;
   text-transform: none;
   letter-spacing: 0;
+}
+
+/* Photo d'une usineuse */
+.photo {
+  display: grid;
+  place-items: center;
+  height: 170px;
+  border-radius: 20px;
+}
+
+.photo img {
+  max-width: 100%;
+  height: 154px;
+  object-fit: contain;
+}
+
+/* Schéma d'une fraise */
+.tool-drawing {
+  padding: 10px 6px;
+  border-radius: 18px;
+}
+
+.tool-drawing svg {
+  display: block;
+  width: 100%;
 }
 
 /* Fraises */

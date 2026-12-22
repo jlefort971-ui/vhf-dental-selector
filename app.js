@@ -1,5 +1,5 @@
 /* =================================================================
-   vhf Dental Selector — V3.0 — Logique de l'application
+   vhf Dental Selector — V3.1 — Logique de l'application
    -----------------------------------------------------------------
    Sommaire :
      1.  Constantes et réglages
@@ -642,6 +642,85 @@ function cartButton(key) {
   }, [icon(inCart ? 'check' : 'plus'), inCart ? 'Dans la liste (' + inCart.qty + ')' : 'Ajouter à la liste']);
 }
 
+// --- Photo d'une usineuse ---
+// Fichier attendu : photos/E4.webp, photos/K5-plus.webp (le + devient -plus)
+// Si la photo n'existe pas, le cadre disparaît.
+function machinePhoto(machine) {
+  const file = 'photos/' + machine.id.replace('+', '-plus') + '.webp';
+  const box = el('div', { class: 'photo' });
+
+  box.append(el('img', {
+    attrs: { src: file, alt: 'Usineuse vhf ' + machine.id },
+    on: { error: () => box.remove() }
+  }));
+
+  return box;
+}
+
+// --- Schéma d'une fraise, à l'échelle (1 mm = 5 unités de dessin) ---
+
+// Couleur selon la première lettre de la référence vhf
+const TOOL_COLORS = {
+  P: '#2f7fd0',   // PMMA / cire
+  Z: '#5d6b7c',   // zircone
+  C: '#2f9e7a',   // composite
+  M: '#c9791a',   // métal
+  U: '#6a55b8',   // universelle
+  G: '#c8102e'    // vitrocéramique
+};
+
+// Compteur : chaque dessin a besoin d'un identifiant unique pour son dégradé
+let drawingCount = 0;
+
+function toolDrawing(tool) {
+  const diameter = Number(tool.diameter_mm);
+  const length = Number(tool.length_mm);
+  if (!diameter || !length) return null;
+
+  // Positions principales du dessin
+  const middle = 20;                               // axe horizontal de la fraise
+  const radius = diameter * 2.5;                   // demi-diamètre de la partie coupante
+  const shank = 7.5;                               // demi-diamètre de la queue (3 mm)
+  const end = 6 + length * 5;                      // pointe
+  const cutStart = end - Math.max(diameter * 16, 24);   // début de la partie coupante
+  const coneStart = cutStart - 14;                 // début du cône
+  const top = middle - radius;
+  const bottom = middle + radius;
+
+  // Forme du bout, lue dans la référence : R = rond, F = plat, T = torique
+  const shape = (String(tool.reference).split('-')[1] || 'R')[0];
+  const corner = { F: 0, T: radius * .4 }[shape] ?? radius;
+
+  // Rainures de coupe
+  let flutes = '';
+  for (let x = cutStart + 3; x < end - radius - 2; x += Math.max(4, radius * 1.5)) {
+    flutes += `M${x} ${bottom}L${x + radius * 1.1} ${top}`;
+  }
+
+  const color = TOOL_COLORS[String(tool.reference)[0]] || '#5d6b7c';
+  const steel = 'steel-' + (++drawingCount);
+
+  // Le dessin ne contient que des nombres et des couleurs calculés ci-dessus
+  const box = el('div', { class: 'tool-drawing' });
+  box.innerHTML = `
+    <svg viewBox="0 0 316 40" role="img" aria-label="Schéma à l’échelle, diamètre ${diameter} mm, longueur ${length} mm">
+      <defs>
+        <linearGradient id="${steel}" x2="0" y2="1">
+          <stop stop-color="#8a96a5"/>
+          <stop offset=".3" stop-color="#f3f6f9"/>
+          <stop offset=".6" stop-color="#a5b0bd"/>
+          <stop offset="1" stop-color="#5f6b79"/>
+        </linearGradient>
+      </defs>
+      <rect x="6" y="${middle - shank}" width="${coneStart - 6}" height="${shank * 2}" rx="2" fill="url(#${steel})"/>
+      <path d="M${coneStart} ${middle - shank}L${cutStart} ${top}V${bottom}L${coneStart} ${middle + shank}z" fill="url(#${steel})"/>
+      <rect x="${coneStart - 44}" y="9" width="9" height="22" rx="3" fill="${color}"/>
+      <path d="M${cutStart} ${top}H${end - corner}Q${end} ${top} ${end} ${top + corner}V${bottom - corner}Q${end} ${bottom} ${end - corner} ${bottom}H${cutStart}z" fill="${color}"/>
+      <path d="${flutes}" stroke="#fff" stroke-opacity=".75" stroke-width="${Math.min(1.6, radius * .5)}" fill="none"/>
+    </svg>`;
+  return box;
+}
+
 // --- Carte d'une usineuse ---
 function machineCard(machine, extra = null) {
   const key = machineKey(machine);
@@ -662,6 +741,7 @@ function machineCard(machine, extra = null) {
       ]),
       favoriteButton(key)
     ]),
+    machinePhoto(machine),
     extra,
     machine.note ? el('p', { class: 'notice', text: machine.note }) : null,
     specs,
@@ -694,6 +774,7 @@ function toolCard(tool) {
       ]),
       favoriteButton(key)
     ]),
+    toolDrawing(tool),
     referenceLine('Réf. vhf', tool.reference),
     referenceLine('Réf. Henry Schein', tool.henry_schein_reference),
     tagList(tool.materials || []),
@@ -1541,6 +1622,16 @@ function asList(data) {
   return data.items || data.tools || [];
 }
 
+// Petite vibration à chaque clic sur un élément actif.
+// Fonctionne sur Android ; l'iPhone ignore cette fonction (l'enfoncement du bouton reste visible).
+const VIBRATION_MS = 12;
+function bindVibration() {
+  if (!navigator.vibrate) return;
+  document.addEventListener('click', event => {
+    if (event.target.closest('button, a, select, .switch, .install__check')) navigator.vibrate(VIBRATION_MS);
+  }, true);
+}
+
 // Branche tous les boutons et champs de la page
 function bindEvents() {
   // Menu
@@ -1603,6 +1694,7 @@ async function start() {
   readSelectorFromHash();
   bindEvents();
   bindInstall();
+  bindVibration();
   showView(location.hash.slice(1).split('?')[0] || 'dashboard', { updateHash: false });
   offerInstall();
 

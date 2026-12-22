@@ -1,22 +1,30 @@
 /* =================================================================
-   vhf Dental Selector — V3.0 — Service worker (mode hors ligne)
+   vhf Dental Selector — V3.1 — Service worker (mode hors ligne)
    Stratégie "réseau d'abord" : on essaie toujours la version en ligne
    (pour avoir les catalogues à jour) et on se rabat sur le cache
    si le réseau est indisponible.
    ================================================================= */
 
 // Changer ce nom à chaque nouvelle version pour forcer la mise à jour du cache
-const CACHE_NAME = 'vhf-v33';
+const CACHE_NAME = 'vhf-v34';
 
 // Fichiers mis en cache dès l'installation
 const APP_FILES = [
   './',
   './index.html',
   './styles.css',
+  './liquid.css',
   './app.js',
   './machines.json',
   './parts.json',
   './tools.json',
+  './photos/E3.webp',
+  './photos/E4.webp',
+  './photos/E5.webp',
+  './photos/K5-plus.webp',
+  './photos/N4-plus.webp',
+  './photos/R5.webp',
+  './photos/S5.webp',
   './icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',

@@ -1,0 +1,330 @@
+/* =================================================================
+   vhf Dental Selector — V3.1 — Habillage "Liquid Glass"
+   Posé PAR-DESSUS styles.css : on ne change que la matière
+   (transparence, reflets, arrondis), jamais la disposition.
+   Pour revenir à l'ancien style : retirer la ligne liquid.css
+   dans index.html.
+   ================================================================= */
+:root {
+  --muted: #465266;
+  --bg: #e4e8f0;
+  --fill: rgba(255, 255, 255, 0.34);
+  --fill-strong: rgba(255, 255, 255, 0.5);
+  --inner: rgba(255, 255, 255, 0.42);
+  --glass-border: transparent;
+  --stroke: rgba(20, 30, 60, 0.1);
+  --rim-a: rgba(255, 255, 255, 1);
+  --rim-b: rgba(255, 255, 255, 0.18);
+  --depth:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -14px 22px -14px rgba(255, 255, 255, 0.75),
+    inset 0 14px 22px -16px rgba(255, 255, 255, 0.8),
+    0 14px 34px -14px rgba(25, 30, 70, 0.3), 0 2px 6px rgba(25, 30, 70, 0.06);
+  --lens:
+    inset 0 1px 1px #fff, inset 0 -1px 1px rgba(255, 255, 255, 0.7),
+    0 3px 10px -3px rgba(25, 30, 70, 0.25);
+  --red-glass: linear-gradient(
+    180deg,
+    rgba(222, 38, 70, 0.92),
+    rgba(190, 12, 42, 0.92)
+  );
+  --red-lens:
+    inset 0 1px 1px rgba(255, 255, 255, 0.75),
+    inset 0 -8px 12px -8px rgba(255, 160, 175, 0.8),
+    0 8px 18px -8px rgba(200, 16, 46, 0.7);
+  --spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+[data-theme="dark"] {
+  --muted: #b3bdd2;
+  --bg: #070a14;
+  --fill: rgba(120, 135, 190, 0.15);
+  --fill-strong: rgba(70, 82, 130, 0.3);
+  --inner: rgba(255, 255, 255, 0.09);
+  --stroke: rgba(255, 255, 255, 0.12);
+  --rim-a: rgba(255, 255, 255, 0.65);
+  --rim-b: rgba(255, 255, 255, 0.06);
+  --depth:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -14px 22px -14px rgba(255, 255, 255, 0.12),
+    0 18px 40px -16px rgba(0, 0, 0, 0.8);
+  --lens:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 3px 10px -3px rgba(0, 0, 0, 0.5);
+}
+
+/* Fond : des formes assez nettes pour que le verre ait quelque chose à déformer */
+body::before {
+  inset: 0;
+  filter: none;
+  background:
+    radial-gradient(
+      circle at 88% 12%,
+      rgba(214, 30, 62, 0.46) 0 17vmax,
+      transparent 26vmax
+    ),
+    radial-gradient(
+      circle at 4% 38%,
+      rgba(70, 120, 215, 0.4) 0 15vmax,
+      transparent 27vmax
+    ),
+    radial-gradient(
+      circle at 96% 66%,
+      rgba(130, 160, 205, 0.42) 0 13vmax,
+      transparent 24vmax
+    ),
+    radial-gradient(
+      circle at 18% 96%,
+      rgba(214, 30, 62, 0.3) 0 17vmax,
+      transparent 28vmax
+    );
+}
+[data-theme="dark"] body::before {
+  opacity: 0.62;
+}
+
+/* La plaque de verre */
+.glass,
+.card {
+  background: var(--fill);
+  box-shadow: var(--depth);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
+}
+.panel {
+  position: relative;
+}
+.drawer,
+.palette,
+.install {
+  background: var(--fill-strong);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  backdrop-filter: blur(26px) saturate(190%);
+}
+.palette,
+.install {
+  background: rgba(255, 255, 255, 0.72);
+}
+[data-theme="dark"] .palette,
+[data-theme="dark"] .install {
+  background: rgba(28, 34, 60, 0.78);
+}
+
+/* Liseré lumineux : la lumière accroche deux coins opposés */
+.glass::before,
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  padding: 1.4px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    var(--rim-a),
+    var(--rim-b) 32%,
+    var(--rim-b) 66%,
+    var(--rim-a)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.hero::after {
+  display: none;
+}
+
+/* Arrondis façon iPhone */
+.topbar,
+.drawer,
+.hero,
+.palette {
+  border-radius: 28px;
+}
+.panel,
+.card {
+  border-radius: 26px;
+}
+.icon-btn,
+.search-trigger,
+.btn,
+.nav-item,
+.input {
+  border-radius: 999px;
+}
+textarea.input {
+  border-radius: 20px;
+}
+.segmented {
+  border-radius: 23px;
+}
+.segmented button {
+  border-radius: 19px;
+}
+.machine-avatar {
+  border-radius: 18px;
+}
+.palette__results button {
+  border-radius: 18px;
+}
+
+/* Petites lentilles : boutons, champs, puces */
+.icon-btn,
+.search-trigger,
+.btn,
+.input,
+.chip,
+.segmented,
+.qty {
+  background-color: var(--inner);
+  border-color: transparent;
+  box-shadow: var(--lens);
+}
+.segmented {
+  box-shadow:
+    inset 0 1px 3px rgba(25, 30, 70, 0.14),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.5);
+}
+[data-theme="dark"] .segmented {
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.5),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.14);
+}
+.segmented button {
+  color: var(--text);
+}
+.input:focus {
+  box-shadow:
+    var(--lens),
+    0 0 0 3px rgba(200, 16, 46, 0.28);
+}
+.input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* Actif : verre teinté rouge vhf */
+.btn--primary,
+.nav-item.is-active,
+.segmented button.is-active,
+.machine-avatar,
+.result-rank {
+  background: var(--red-glass);
+  color: #fff;
+  box-shadow: var(--red-lens);
+}
+.chip.is-active {
+  background: rgba(255, 255, 255, 0.8);
+  color: #a80c26;
+  box-shadow:
+    var(--lens),
+    inset 0 0 0 1.5px rgba(200, 16, 46, 0.75);
+}
+[data-theme="dark"] .chip.is-active {
+  background: rgba(200, 16, 46, 0.38);
+  color: #fff;
+}
+.btn--danger {
+  color: #a80c26;
+}
+[data-theme="dark"] .btn--danger {
+  color: #ff9bad;
+}
+.eyebrow,
+.tag,
+.nav-badge {
+  color: #a80c26;
+}
+[data-theme="dark"] .eyebrow,
+[data-theme="dark"] a {
+  color: #ff9bad;
+}
+.nav-item:not(.is-active):hover,
+.btn--ghost:hover {
+  background-color: var(--fill-strong);
+}
+
+/* Interrupteur iOS */
+.switch__track {
+  box-shadow: inset 0 1px 3px rgba(25, 30, 70, 0.25);
+  background: rgba(90, 100, 130, 0.3);
+}
+.switch__track::after {
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.3),
+    inset 0 -2px 3px rgba(120, 130, 160, 0.25);
+  transition: transform 0.4s var(--spring);
+}
+
+.notice {
+  border-left-color: transparent;
+  border-radius: 18px;
+  background: rgba(255, 214, 150, 0.5);
+}
+[data-theme="dark"] .notice {
+  background: rgba(217, 140, 40, 0.22);
+}
+.toast {
+  border-radius: 999px;
+  background: rgba(20, 24, 40, 0.82);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    0 12px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* Enfoncement au toucher : visible même quand le téléphone ne vibre pas */
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+.btn,
+.icon-btn,
+.search-trigger,
+.nav-item,
+.chip,
+.segmented button,
+.fav-btn,
+.copy-btn,
+button.card {
+  transition:
+    transform 0.35s var(--spring),
+    background-color 0.2s;
+}
+.btn:active,
+.icon-btn:active,
+.search-trigger:active,
+.nav-item:active,
+.chip:active,
+.segmented button:active,
+.fav-btn:active,
+.copy-btn:active,
+button.card:active {
+  transform: scale(0.94);
+}
+
+/* Photos d'usineuses et schémas de fraises (tailles : voir styles.css) */
+.photo,
+.tool-drawing {
+  background: var(--inner);
+  box-shadow:
+    inset 0 2px 8px rgba(25, 30, 70, 0.1),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.6);
+}
+.photo img {
+  filter: drop-shadow(0 4px 8px rgba(20, 25, 50, 0.22));
+}
+.tool-drawing svg {
+  filter: drop-shadow(0 4px 3px rgba(20, 25, 50, 0.25));
+}
+[data-theme="dark"] .photo,
+[data-theme="dark"] .tool-drawing {
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* L'étiquette de classement passe au-dessus du liseré de la carte */
+.result-rank {
+  z-index: 2;
+}
