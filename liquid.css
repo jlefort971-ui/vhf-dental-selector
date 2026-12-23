@@ -328,3 +328,133 @@ button.card:active {
 .result-rank {
   z-index: 2;
 }
+
+/* =================================================================
+   Capsules de verre — onglets segmentés, puces, menu
+   Comme une gélule transparente : bord légèrement foncé, long reflet
+   blanc à l'intérieur, deux points de lumière et une ombre douce.
+   L'élément choisi est une capsule de verre rouge vhf.
+   ================================================================= */
+/* Le tube : onglets segmentés */
+.segmented {
+  position: relative;
+  border: 1px solid rgba(60, 70, 100, 0.35);
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.22);
+  background-image:
+    radial-gradient(12px 8px at 5% 30%, rgba(255, 255, 255, 0.95), transparent 70%),
+    radial-gradient(9px 6px at 96% 74%, rgba(255, 255, 255, 0.9), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.1) 45%, rgba(255, 255, 255, 0.24));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 -6px 12px rgba(255, 255, 255, 0.35),
+    inset 0 6px 12px rgba(25, 30, 70, 0.1),
+    0 12px 18px -10px rgba(25, 30, 70, 0.4);
+}
+.segmented::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 20px;
+  right: 20px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85) 12%, rgba(255, 255, 255, 0.5) 70%, rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.segmented button {
+  border-radius: 999px;
+}
+[data-theme="dark"] .segmented {
+  border-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(120, 135, 190, 0.12);
+  box-shadow:
+    inset 0 -6px 12px rgba(255, 255, 255, 0.06),
+    inset 0 6px 12px rgba(0, 0, 0, 0.4),
+    0 12px 18px -10px rgba(0, 0, 0, 0.7);
+}
+[data-theme="dark"] .segmented::after {
+  opacity: 0.5;
+}
+
+/* La capsule rouge : onglet choisi, élément actif du menu */
+.segmented button.is-active,
+.nav-item.is-active {
+  position: relative;
+  border: 1px solid rgba(255, 170, 185, 0.55);
+  background:
+    radial-gradient(9px 6px at 14% 26%, rgba(255, 255, 255, 0.9), transparent 70%),
+    radial-gradient(7px 5px at 88% 78%, rgba(255, 255, 255, 0.7), transparent 70%),
+    linear-gradient(180deg, rgba(235, 70, 98, 0.95), rgba(200, 16, 46, 0.9) 50%, rgba(170, 8, 36, 0.92));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+    inset 0 -6px 10px rgba(255, 150, 170, 0.45),
+    inset 0 6px 10px rgba(90, 0, 15, 0.25),
+    0 8px 16px -8px rgba(200, 16, 46, 0.75);
+}
+.segmented button.is-active::before,
+.nav-item.is-active::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 16%;
+  right: 16%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
+/* Les puces : petites capsules de verre */
+.chip {
+  position: relative;
+  border: 1px solid rgba(60, 70, 100, 0.3);
+  border-radius: 999px;
+  background:
+    radial-gradient(8px 5px at 14% 30%, rgba(255, 255, 255, 0.95), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.42));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    inset 0 -4px 8px rgba(255, 255, 255, 0.35),
+    inset 0 4px 8px rgba(25, 30, 70, 0.08),
+    0 6px 12px -8px rgba(25, 30, 70, 0.35);
+}
+.chip.is-active {
+  border-color: rgba(200, 16, 46, 0.6);
+  background:
+    radial-gradient(8px 5px at 14% 30%, rgba(255, 255, 255, 0.95), transparent 70%),
+    linear-gradient(180deg, rgba(255, 190, 200, 0.75), rgba(255, 120, 140, 0.35) 50%, rgba(255, 190, 200, 0.6));
+  color: #a80c26;
+}
+[data-theme="dark"] .chip {
+  border-color: rgba(255, 255, 255, 0.16);
+  background:
+    radial-gradient(8px 5px at 14% 30%, rgba(255, 255, 255, 0.45), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.08));
+}
+[data-theme="dark"] .chip.is-active {
+  background:
+    radial-gradient(8px 5px at 14% 30%, rgba(255, 255, 255, 0.7), transparent 70%),
+    linear-gradient(180deg, rgba(235, 70, 98, 0.6), rgba(200, 16, 46, 0.4) 50%, rgba(235, 70, 98, 0.5));
+  color: #fff;
+}
+
+/* Sur téléphone, les filtres longs restent sur une seule ligne qui défile */
+@media (max-width: 700px) {
+  #catalogueFilter,
+  #paletteType {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #catalogueFilter::-webkit-scrollbar,
+  #paletteType::-webkit-scrollbar {
+    display: none;
+  }
+  #catalogueFilter button,
+  #paletteType button {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
