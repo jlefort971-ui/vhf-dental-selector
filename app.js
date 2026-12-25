@@ -1622,14 +1622,73 @@ function asList(data) {
   return data.items || data.tools || [];
 }
 
-// Petite vibration à chaque clic sur un élément actif.
-// Fonctionne sur Android ; l'iPhone ignore cette fonction (l'enfoncement du bouton reste visible).
-const VIBRATION_MS = 12;
-function bindVibration() {
-  if (!navigator.vibrate) return;
-  document.addEventListener('click', event => {
-    if (event.target.closest('button, a, select, .switch, .install__check')) navigator.vibrate(VIBRATION_MS);
-  }, true);
+// --- Vibration à chaque toucher ---
+
+// Durée sur Android, en millisecondes (en dessous de 20, beaucoup de téléphones ne la font pas sentir)
+const DUREE_VIBRATION = 20;
+
+// Vrai sur iPhone / iPad : Safari ne connaît pas navigator.vibrate,
+// mais son interrupteur natif (<input type="checkbox" switch>) donne un petit retour tactile.
+const vibrationIPhone = !navigator.vibrate
+  && navigator.maxTouchPoints > 0
+  && 'switch' in HTMLInputElement.prototype;
+
+// Un interrupteur invisible par fenêtre : une fenêtre ouverte bloque ce qui est derrière elle
+const vibreurs = new Map();
+function vibreurDe(element) {
+  const parent = element.closest('dialog') || document.body;
+  if (!vibreurs.has(parent)) {
+    const vibreur = document.createElement('input');
+    vibreur.type = 'checkbox';
+    vibreur.setAttribute('switch', '');
+    vibreur.id = 'vibreur' + vibreurs.size;
+    vibreur.className = 'vibreur';
+    vibreur.tabIndex = -1;
+    vibreur.setAttribute('aria-hidden', 'true');
+    vibreur.addEventListener('click', event => event.stopPropagation());   // l'app ne le voit pas
+    vibreurs.set(parent, vibreur);
+  }
+  const vibreur = vibreurs.get(parent);
+  if (vibreur.parentNode !== parent) parent.append(vibreur);
+  return vibreur;
+}
+
+// Couvre un bouton d'une étiquette invisible. Le doigt touche l'étiquette, qui bascule
+// l'interrupteur (c'est lui qui vibre), puis le vrai clic du bouton part juste après.
+// (Depuis iOS 26.5, seul un vrai appui du doigt fait vibrer, pas un clic lancé par le code.)
+function couvrirBouton(bouton) {
+  const vibreur = vibreurDe(bouton);
+  if (bouton.querySelector(':scope > .zone-vibration')) return;
+
+  const zone = document.createElement('label');
+  zone.className = 'zone-vibration';
+  zone.htmlFor = vibreur.id;
+  zone.setAttribute('aria-hidden', 'true');
+  zone.addEventListener('click', event => {
+    event.stopPropagation();
+    if (bouton.disabled) event.preventDefault();
+    else setTimeout(() => bouton.click(), 0);
+  });
+
+  if (getComputedStyle(bouton).position === 'static') bouton.classList.add('bouton-vibrant');
+  bouton.append(zone);
+}
+
+function brancherVibration() {
+  // Android : une vibration à chaque clic sur un élément actif
+  if (navigator.vibrate) {
+    document.addEventListener('click', event => {
+      if (event.target.closest('button, a, select, .switch, .install__check')) navigator.vibrate(DUREE_VIBRATION);
+    }, true);
+    return;
+  }
+  if (!vibrationIPhone) return;
+
+  // iPhone : tous les boutons, y compris ceux que l'app crée ou modifie ensuite
+  const couvrirTout = () => $$('button').forEach(couvrirBouton);
+  $$('.switch input').forEach(champ => champ.setAttribute('switch', ''));
+  couvrirTout();
+  new MutationObserver(couvrirTout).observe(document.body, { childList: true, subtree: true });
 }
 
 // Branche tous les boutons et champs de la page
@@ -1694,7 +1753,7 @@ async function start() {
   readSelectorFromHash();
   bindEvents();
   bindInstall();
-  bindVibration();
+  brancherVibration();
   showView(location.hash.slice(1).split('?')[0] || 'dashboard', { updateHash: false });
   offerInstall();
 

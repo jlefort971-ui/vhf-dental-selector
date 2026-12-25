@@ -22,7 +22,7 @@ PWA statique (HTML + CSS + JavaScript, sans dépendance) hébergée sur GitHub e
 - Habillage **Liquid Glass** façon iPhone, en mode clair et sombre, sans changement de disposition.
 - **Photos détourées** des usineuses sur leurs fiches.
 - **Schémas de fraises** à l'échelle (diamètre et longueur ; la forme est indicative).
-- **Enfoncement** des boutons au toucher et **vibration** à chaque clic sur Android (non prise en charge par l'iPhone).
+- **Enfoncement** des boutons au toucher et **vibration** à chaque toucher, sur Android et sur iPhone (iOS 18 ou plus récent).
 - Correction : la liste de commande ne déborde plus de l'écran sur téléphone.
 
 ## Nouveautés V3.0
