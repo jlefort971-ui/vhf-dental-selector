@@ -642,6 +642,16 @@ function cartButton(key) {
   }, [icon(inCart ? 'check' : 'plus'), inCart ? 'Dans la liste (' + inCart.qty + ')' : 'Ajouter à la liste']);
 }
 
+// Lien vers le site du fabricant
+const VHF_SITE = 'https://www.vhf.com/fr/';
+
+function vhfLink(path, label = 'Site du fabricant') {
+  return el('a', {
+    class: 'btn btn--sm btn--ghost',
+    attrs: { href: VHF_SITE + path, target: '_blank', rel: 'noopener noreferrer' }
+  }, [icon('arrow'), label]);
+}
+
 // --- Photo d'une usineuse ---
 // Fichier attendu : photos/E4.webp, photos/K5-plus.webp (le + devient -plus)
 // Si la photo n'existe pas, le cadre disparaît.
@@ -753,7 +763,8 @@ function machineCard(machine, extra = null) {
       el('button', {
         class: 'btn btn--sm btn--ghost',
         on: { click: () => showPartsFor(machine.id) }
-      }, [icon('wrench'), 'Pièces'])
+      }, [icon('wrench'), 'Pièces']),
+      vhfLink('domaine-dentaire/usineuses-dentaires/' + machine.id.toLowerCase().replace('+', 'plus') + '/')
     ])
   ]);
 }
@@ -782,7 +793,7 @@ function toolCard(tool) {
       class: 'muted small',
       text: 'Machines : ' + ((tool.machines || []).join(', ') || tool.compatibility_status || 'compatibilité à confirmer')
     }),
-    el('div', { class: 'card__foot' }, [cartButton(key)])
+    el('div', { class: 'card__foot' }, [cartButton(key), vhfLink('domaine-dentaire/fraises-dentaires/')])
   ]);
 }
 
@@ -803,7 +814,7 @@ function partCard(part) {
       ? tagList(part.machines, true)
       : el('p', { class: 'muted small', text: 'Machines : à confirmer' }),
     part.compatibility_status ? el('p', { class: 'muted small', text: part.compatibility_status }) : null,
-    el('div', { class: 'card__foot' }, [cartButton(key)])
+    el('div', { class: 'card__foot' }, [cartButton(key), vhfLink('entreprise/telechargement/', 'Documents vhf')])
   ]);
 }
 

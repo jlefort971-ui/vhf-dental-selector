@@ -487,6 +487,11 @@ main {
   transition: transform .15s, background .2s, box-shadow .2s;
 }
 
+a.btn {
+  color: inherit;
+  text-decoration: none;
+}
+
 .btn:hover {
   transform: translateY(-1px);
 }
