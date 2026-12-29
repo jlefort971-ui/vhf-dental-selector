@@ -13,7 +13,7 @@
     "air": "Ne nécessite pas d’air comprimé",
     "source": "Tableau Gamme vhf.xlsx",
     "selector": false,
-    "note": "Usineuse dédiée a la decoupe des gouttières et aligneurs : exclue du sélecteur de restauration.",
+    "note": "Usineuse dédiée a la découpe des gouttières et aligneurs : exclue du sélecteur de restauration.",
     "dimensions": "360 × 370 × 490 mm",
     "dimensions_open": "360 × 420 × 490 mm",
     "weight": "25 kg"
