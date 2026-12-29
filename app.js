@@ -669,15 +669,21 @@ function machinePhoto(machine) {
 
 // --- Schéma d'une fraise, à l'échelle (1 mm = 5 unités de dessin) ---
 
-// Couleur selon la première lettre de la référence vhf
-const TOOL_COLORS = {
-  P: '#2f7fd0',   // PMMA / cire
-  Z: '#5d6b7c',   // zircone
-  C: '#2f9e7a',   // composite
-  M: '#c9791a',   // métal
-  U: '#6a55b8',   // universelle
-  G: '#c8102e'    // vitrocéramique
+// Couleur de la bague selon la première lettre de la référence (catalogue vhf, « base color »)
+const RING_COLORS = {
+  P: '#3c9a4a',   // PMMA / cire : vert
+  Z: '#45a5e0',   // zircone sans diamant : bleu clair
+  C: '#ffdf43',   // composite : jaune
+  M: '#d8403d',   // métal : rouge
+  U: '#000000',   // universelle : noir
+  G: '#ffffff'    // vitrocéramique : blanc
 };
+
+function ringColor(reference) {
+  if (/-60$/.test(reference)) return null;             // fraises E3 : pas de bague
+  if (/^Z.*D-/.test(reference)) return '#1f57a8';      // zircone diamantée : bleu foncé
+  return RING_COLORS[reference[0]] || null;
+}
 
 // Compteur : chaque dessin a besoin d'un identifiant unique pour son dégradé
 let drawingCount = 0;
@@ -707,7 +713,7 @@ function toolDrawing(tool) {
     flutes += `M${x} ${bottom}L${x + radius * 1.1} ${top}`;
   }
 
-  const color = TOOL_COLORS[String(tool.reference)[0]] || '#5d6b7c';
+  const ring = ringColor(String(tool.reference));
   const steel = 'steel-' + (++drawingCount);
 
   // Le dessin ne contient que des nombres et des couleurs calculés ci-dessus
@@ -724,8 +730,8 @@ function toolDrawing(tool) {
       </defs>
       <rect x="6" y="${middle - shank}" width="${coneStart - 6}" height="${shank * 2}" rx="2" fill="url(#${steel})"/>
       <path d="M${coneStart} ${middle - shank}L${cutStart} ${top}V${bottom}L${coneStart} ${middle + shank}z" fill="url(#${steel})"/>
-      <rect x="${coneStart - 44}" y="9" width="9" height="22" rx="3" fill="${color}"/>
-      <path d="M${cutStart} ${top}H${end - corner}Q${end} ${top} ${end} ${top + corner}V${bottom - corner}Q${end} ${bottom} ${end - corner} ${bottom}H${cutStart}z" fill="${color}"/>
+      ${ring ? `<rect x="${coneStart - 44}" y="9" width="9" height="22" rx="3" fill="${ring}" stroke="#7d8794"/>` : ''}
+      <path d="M${cutStart} ${top}H${end - corner}Q${end} ${top} ${end} ${top + corner}V${bottom - corner}Q${end} ${bottom} ${end - corner} ${bottom}H${cutStart}z" fill="#5d6b7c"/>
       <path d="${flutes}" stroke="#fff" stroke-opacity=".75" stroke-width="${Math.min(1.6, radius * .5)}" fill="none"/>
     </svg>`;
   return box;
