@@ -82,7 +82,9 @@ const MACHINE_SPECS = [
   { key: 'automation', label: 'Automatisation' },
   { key: 'materials',  label: 'Matériaux' },
   { key: 'power',      label: 'Puissance de broche' },
-  { key: 'air',        label: 'Air comprimé' }
+  { key: 'air',        label: 'Air comprimé' },
+  { key: 'dimensions', label: 'Dimensions (L × P × H)' },
+  { key: 'weight',     label: 'Poids' }
 ];
 
 // Libellés des 3 types d'éléments du catalogue
@@ -657,7 +659,11 @@ function vhfLink(path, label = 'Site du fabricant') {
 // Si la photo n'existe pas, le cadre disparaît.
 function machinePhoto(machine) {
   const file = 'photos/' + machine.id.replace('+', '-plus') + '.webp';
-  const box = el('div', { class: 'photo' });
+  const box = el('button', {
+    class: 'photo',
+    attrs: { type: 'button', 'aria-label': 'Agrandir et voir les dimensions de la vhf ' + machine.id },
+    on: { click: () => openMachineZoom(machine, file) }
+  });
 
   box.append(el('img', {
     attrs: { src: file, alt: 'Usineuse vhf ' + machine.id },
@@ -781,26 +787,81 @@ function toolDrawing(tool) {
   return box;
 }
 
-// Fenêtre d'une fraise en grand, avec ses dimensions
+// Fenêtre d'une fraise ou d'une usineuse en grand, avec ses dimensions
+function openZoom(title, subtitle, picture, rows) {
+  $('#toolZoomTitle').textContent = title;
+  $('#toolZoomContent').replaceChildren(
+    el('p', { class: 'muted', text: subtitle }),
+    picture,
+    el('dl', { class: 'specs' }, rows.flatMap(([label, value]) =>
+      [el('dt', { text: label }), el('dd', { text: value || 'Non indiqué' })]))
+  );
+  $('#toolZoom').showModal();
+}
+
 function openToolZoom(tool) {
-  const mm = value => value ? value + ' mm' : 'Non indiqué';
+  const mm = value => value && value + ' mm';
   const drawing = el('div', { class: 'tool-drawing' });
   drawing.innerHTML = toolSvg(tool, true);
 
-  $('#toolZoomTitle').textContent = tool.reference;
-  $('#toolZoomContent').replaceChildren(
-    el('p', { class: 'muted', text: tool.name }),
-    drawing,
-    el('dl', { class: 'specs' }, [
-      ['D1 · Diamètre de coupe', tool.diameter_mm],
-      ['D2 · Diamètre de la queue', tool.shank_mm],
-      ['L1 · Longueur totale', tool.length_mm],
-      ['L2 · Longueur de coupe', tool.cutting_mm],
-      ['L3 · Dégagement', tool.undercut_mm],
-      ['L4 · Bout de la queue à la bague', tool.ring_mm]
-    ].flatMap(([label, value]) => [el('dt', { text: label }), el('dd', { text: mm(value) })]))
-  );
-  $('#toolZoom').showModal();
+  openZoom(tool.reference, tool.name, drawing, [
+    ['D1 · Diamètre de coupe', mm(tool.diameter_mm)],
+    ['D2 · Diamètre de la queue', mm(tool.shank_mm)],
+    ['L1 · Longueur totale', mm(tool.length_mm)],
+    ['L2 · Longueur de coupe', mm(tool.cutting_mm)],
+    ['L3 · Dégagement', mm(tool.undercut_mm)],
+    ['L4 · Bout de la queue à la bague', mm(tool.ring_mm)]
+  ]);
+}
+
+function openMachineZoom(machine, file) {
+  const photo = el('div', { class: 'photo photo--zoom' }, [
+    el('img', { attrs: { src: file, alt: 'Usineuse vhf ' + machine.id } })
+  ]);
+
+  openZoom('vhf ' + machine.id, 'Largeur × profondeur × hauteur', photo, [
+    ['Fermée', machine.dimensions],
+    ['Ouverte', machine.dimensions_open],
+    ['Poids', machine.weight]
+  ]);
+}
+
+// Fermer la fenêtre agrandie en glissant le doigt vers le bas.
+// Si la fenêtre a défilé, le doigt la fait d'abord remonter normalement.
+function bindToolZoomSwipe() {
+  const dialog = $('#toolZoom');
+  let startY = null;
+  let offset = 0;
+
+  dialog.addEventListener('touchstart', event => {
+    startY = event.touches.length === 1 && dialog.scrollTop <= 0 ? event.touches[0].clientY : null;
+    offset = 0;
+  }, { passive: true });
+
+  dialog.addEventListener('touchmove', event => {
+    if (startY === null) return;
+    const move = event.touches[0].clientY - startY;
+    if (!offset && move < -6) startY = null;               // vers le haut : défilement normal
+    if (startY === null) return;
+    if (move > 0 && event.cancelable) event.preventDefault();   // dès le début, sinon l'iPhone fait défiler la page
+    if (!offset && move < 8) return;
+    offset = Math.max(1, move - 8);
+    dialog.style.transform = `translateY(${offset}px)`;
+  }, { passive: false });
+
+  const finish = closing => {
+    if (!offset) return;
+    const target = closing ? 'translateY(100vh)' : 'none';
+    const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 240;
+    dialog.animate([{ transform: `translateY(${offset}px)` }, { transform: target }], { duration, easing: 'ease-out' })
+      .finished.then(() => { if (closing) dialog.close(); });
+    if (closing) dialog.style.transform = target;
+    else dialog.style.transform = '';
+    offset = 0;
+  };
+  dialog.addEventListener('touchend', () => finish(offset > 100));
+  dialog.addEventListener('touchcancel', () => finish(false));
+  dialog.addEventListener('close', () => { dialog.style.transform = ''; });
 }
 
 // --- Carte d'une usineuse ---
@@ -1665,7 +1726,8 @@ function bindInstall() {
 
   // Bouton « J'ai compris », touche Échap, ou toucher le fond autour
   $('#installClose').addEventListener('click', closeInstall);
-  $('#toolZoom').addEventListener('click', event => {      // même geste pour la fraise agrandie
+  bindToolZoomSwipe();
+  $('#toolZoom').addEventListener('click', event => {      // même geste pour la fenêtre agrandie
     if (event.target === event.currentTarget) event.currentTarget.close();
   });
   $('#install').addEventListener('cancel', event => {

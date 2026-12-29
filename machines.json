@@ -13,7 +13,10 @@
     "air": "Ne nécessite pas d’air comprimé",
     "source": "Tableau Gamme vhf.xlsx",
     "selector": false,
-    "note": "Usineuse dédiée gouttières et aligneurs : exclue du sélecteur de restauration."
+    "note": "Usineuse dédiée gouttières et aligneurs : exclue du sélecteur de restauration.",
+    "dimensions": "360 × 370 × 490 mm",
+    "dimensions_open": "360 × 420 × 490 mm",
+    "weight": "25 kg"
   },
   {
     "id": "E4",
@@ -30,7 +33,10 @@
     ],
     "power": "800W",
     "air": "Ne nécessite pas d’air comprimé",
-    "source": "Tableau Gamme vhf.xlsx"
+    "source": "Tableau Gamme vhf.xlsx",
+    "dimensions": "360 × 370 × 490 mm",
+    "dimensions_open": "360 × 420 × 490 mm",
+    "weight": "28 kg"
   },
   {
     "id": "E5",
@@ -46,7 +52,10 @@
     ],
     "power": "800W",
     "air": "Ne nécessite pas d’air comprimé",
-    "source": "Tableau Gamme vhf.xlsx"
+    "source": "Tableau Gamme vhf.xlsx",
+    "dimensions": "472 × 484 × 734 mm",
+    "dimensions_open": "472 × 567 × 734 mm",
+    "weight": "47 kg"
   },
   {
     "id": "K5+",
@@ -63,7 +72,10 @@
     ],
     "power": "500W",
     "air": "6 bar : 50 l/min jusqu’à 8 bar : 64 l/min (sans ionisation) · 6 bar : 80 l/min jusqu’à 8 bar : 102 l/min (avec ionisation) · Pureté de l’air selon ISO 8573-1:2010",
-    "source": "Tableau Gamme vhf.xlsx"
+    "source": "Tableau Gamme vhf.xlsx",
+    "dimensions": "450 × 545 × 630 mm",
+    "dimensions_open": "450 × 695 × 680 mm",
+    "weight": "91 kg"
   },
   {
     "id": "N4+",
@@ -82,7 +94,10 @@
     ],
     "power": "800W",
     "air": "4 bar : 25 l/min jusqu’à 8 bar : 45 l/min · Pureté de l’air selon ISO 8573-1:2010",
-    "source": "Tableau Gamme vhf.xlsx"
+    "source": "Tableau Gamme vhf.xlsx",
+    "dimensions": "364 × 460 × 473 mm",
+    "dimensions_open": "364 × 667 × 473 mm",
+    "weight": "52 kg"
   },
   {
     "id": "S5",
@@ -101,7 +116,10 @@
     ],
     "power": "600W",
     "air": "6 bar : 60 l/min jusqu’à 8 bar : 73 l/min · Pureté de l’air selon ISO 8573-1:2010",
-    "source": "Tableau Gamme vhf.xlsx"
+    "source": "Tableau Gamme vhf.xlsx",
+    "dimensions": "700 × 444 × 561 mm",
+    "dimensions_open": "700 × 683 × 561 mm",
+    "weight": "106 kg"
   },
   {
     "id": "R5",
@@ -120,6 +138,9 @@
     ],
     "power": "800W",
     "air": "6 bar · 100 l/min – 8 bar · 110 l/min · Pureté de l’air selon ISO 8573-1:2010",
-    "source": "Tableau Gamme vhf.xlsx"
+    "source": "Tableau Gamme vhf.xlsx",
+    "dimensions": "580 × 600 × 700 mm",
+    "dimensions_open": "580 × 720 × 880 mm",
+    "weight": "150 kg"
   }
 ]

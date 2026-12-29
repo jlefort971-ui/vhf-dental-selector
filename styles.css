@@ -1062,9 +1062,41 @@ button.tool-drawing {
   cursor: zoom-in;
 }
 
-/* Fraise agrandie */
+button.photo {
+  width: 100%;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.photo--zoom {
+  height: auto;
+  padding: 14px;
+}
+
+.photo--zoom img {
+  height: min(48vh, 420px);
+}
+
+/* Fraise ou usineuse agrandie */
 .tool-zoom {
   width: min(720px, calc(100vw - 24px));
+}
+
+/* Petite barre : on voit qu'on peut glisser la fenêtre vers le bas (écrans tactiles) */
+.tool-zoom__handle {
+  display: none;
+  width: 42px;
+  height: 5px;
+  margin: -16px 0 14px;
+  border-radius: 3px;
+  background: var(--muted);
+  opacity: .5;
+}
+
+@media (pointer: coarse) {
+  .tool-zoom__handle {
+    display: block;
+  }
 }
 
 #toolZoomContent {
