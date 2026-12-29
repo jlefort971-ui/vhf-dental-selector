@@ -680,7 +680,6 @@ const RING_COLORS = {
 };
 
 function ringColor(reference) {
-  if (/-60$/.test(reference)) return null;             // fraises E3 : pas de bague
   if (/^Z.*D-/.test(reference)) return '#1f57a8';      // zircone diamantée : bleu foncé
   return RING_COLORS[reference[0]] || null;
 }
@@ -688,38 +687,69 @@ function ringColor(reference) {
 // Compteur : chaque dessin a besoin d'un identifiant unique pour son dégradé
 let drawingCount = 0;
 
-function toolDrawing(tool) {
+// Dessin d'une fraise. Avec les cotes : D1, D2, L1 à L4, placées comme dans le catalogue vhf.
+function toolSvg(tool, withDimensions = false) {
   const diameter = Number(tool.diameter_mm);
   const length = Number(tool.length_mm);
-  if (!diameter || !length) return null;
+  if (!diameter || !length) return '';
 
   // Positions principales du dessin
   const middle = 20;                               // axe horizontal de la fraise
   const radius = diameter * 2.5;                   // demi-diamètre de la partie coupante
-  const shank = 7.5;                               // demi-diamètre de la queue (3 mm)
+  const shank = tool.shank_mm * 2.5;               // demi-diamètre de la queue
   const end = 6 + length * 5;                      // pointe
-  const cutStart = end - Math.max(diameter * 16, 24);   // début de la partie coupante
-  const coneStart = cutStart - 14;                 // début du cône
+  const cutStart = end - tool.cutting_mm * 5;      // début de la partie coupante
+  const neckStart = end - (tool.undercut_mm || tool.cutting_mm) * 5;   // début du dégagement
+  const coneStart = neckStart - 14;                // début du cône
+  const ringEnd = 6 + (tool.ring_mm || 14) * 5;    // bague (position non donnée pour l'E3 : 14 mm)
   const top = middle - radius;
   const bottom = middle + radius;
 
   // Forme du bout, lue dans la référence : R = rond, F = plat, T = torique
   const shape = (String(tool.reference).split('-')[1] || 'R')[0];
-  const corner = { F: 0, T: radius * .4 }[shape] ?? radius;
+  const corner = Math.min({ F: 0, T: radius * .4 }[shape] ?? radius, end - cutStart);
 
   // Rainures de coupe
   let flutes = '';
-  for (let x = cutStart + 3; x < end - radius - 2; x += Math.max(4, radius * 1.5)) {
+  for (let x = cutStart + 1; x < end - radius - 2; x += Math.max(4, radius * 1.5)) {
     flutes += `M${x} ${bottom}L${x + radius * 1.1} ${top}`;
   }
 
   const ring = ringColor(String(tool.reference));
   const steel = 'steel-' + (++drawingCount);
 
+  // Cotes : la taille du texte suit la largeur, pour rester lisible sur téléphone
+  let dimensions = '';
+  let viewBox = '0 0 316 40';
+  if (withDimensions) {
+    const size = (end + 60) / 26;
+    const lines = [];
+    const texts = [];
+    const text = (x, y, label, anchor = 'middle') =>
+      texts.push(`<text x="${x}" y="${y}" text-anchor="${anchor}">${label}</text>`);
+    // Cote horizontale entre a et b, à la hauteur y
+    const across = (a, b, y, label, from) => {
+      lines.push(`M${a} ${from}V${y + Math.sign(y - from) * 3}M${b} ${from}V${y + Math.sign(y - from) * 3}M${a} ${y}H${b}`);
+      lines.push(`M${a - 1.5} ${y + 1.5}l3-3M${b - 1.5} ${y + 1.5}l3-3`);
+      if (b - a > size * 4) text((a + b) / 2, y - 4, label);
+      else text(a - 3, y + size * .35, label, 'end');      // cote trop courte : texte à gauche
+    };
+    across(6, end, -18 - size, 'L1 ' + length, 11);
+    across(cutStart, end, -8, 'L2 ' + tool.cutting_mm, top - 1);
+    if (tool.undercut_mm) across(neckStart, end, 40 + size, 'L3 ' + tool.undercut_mm, bottom + 1);
+    if (tool.ring_mm) across(6, ringEnd, 40 + size, 'L4 ' + tool.ring_mm, 29);
+    lines.push(`M3 ${middle - shank}H-3M3 ${middle + shank}H-3M0 ${middle - shank}V${middle + shank}`);
+    lines.push(`M${end + 3} ${top}h6M${end + 3} ${bottom}h6M${end + 6} ${top}V${bottom}`);
+    text(-5, middle + size * .35, 'D2 ' + tool.shank_mm, 'end');
+    text(end + 11, middle + size * .35, 'D1 ' + diameter, 'start');
+    dimensions = `<path d="${lines.join('')}" stroke="currentColor" stroke-width=".7" fill="none"/>
+      <g fill="currentColor" font-size="${size}" font-weight="600">${texts.join('')}</g>`;
+    viewBox = `${-10 - size * 3} ${-24 - size * 2} ${end + 25 + size * 6.4} ${72 + size * 3}`;
+  }
+
   // Le dessin ne contient que des nombres et des couleurs calculés ci-dessus
-  const box = el('div', { class: 'tool-drawing' });
-  box.innerHTML = `
-    <svg viewBox="0 0 316 40" role="img" aria-label="Schéma à l’échelle, diamètre ${diameter} mm, longueur ${length} mm">
+  return `
+    <svg viewBox="${viewBox}" role="img" aria-label="Schéma à l’échelle, diamètre ${diameter} mm, longueur ${length} mm">
       <defs>
         <linearGradient id="${steel}" x2="0" y2="1">
           <stop stop-color="#8a96a5"/>
@@ -729,12 +759,48 @@ function toolDrawing(tool) {
         </linearGradient>
       </defs>
       <rect x="6" y="${middle - shank}" width="${coneStart - 6}" height="${shank * 2}" rx="2" fill="url(#${steel})"/>
-      <path d="M${coneStart} ${middle - shank}L${cutStart} ${top}V${bottom}L${coneStart} ${middle + shank}z" fill="url(#${steel})"/>
-      ${ring ? `<rect x="${coneStart - 44}" y="9" width="9" height="22" rx="3" fill="${ring}" stroke="#7d8794"/>` : ''}
+      <path d="M${coneStart} ${middle - shank}L${neckStart} ${top}H${cutStart}V${bottom}H${neckStart}L${coneStart} ${middle + shank}z" fill="url(#${steel})"/>
+      ${ring ? `<rect x="${ringEnd - 9}" y="9" width="9" height="22" rx="3" fill="${ring}" stroke="#7d8794"/>` : ''}
       <path d="M${cutStart} ${top}H${end - corner}Q${end} ${top} ${end} ${top + corner}V${bottom - corner}Q${end} ${bottom} ${end - corner} ${bottom}H${cutStart}z" fill="#5d6b7c"/>
       <path d="${flutes}" stroke="#fff" stroke-opacity=".75" stroke-width="${Math.min(1.6, radius * .5)}" fill="none"/>
+      ${dimensions}
     </svg>`;
+}
+
+// Le dessin sur la carte : on le touche pour l'agrandir
+function toolDrawing(tool) {
+  const svg = toolSvg(tool);
+  if (!svg) return null;
+
+  const box = el('button', {
+    class: 'tool-drawing',
+    attrs: { type: 'button', 'aria-label': 'Agrandir et voir les dimensions de ' + tool.reference },
+    on: { click: () => openToolZoom(tool) }
+  });
+  box.innerHTML = svg;
   return box;
+}
+
+// Fenêtre d'une fraise en grand, avec ses dimensions
+function openToolZoom(tool) {
+  const mm = value => value ? value + ' mm' : 'Non indiqué';
+  const drawing = el('div', { class: 'tool-drawing' });
+  drawing.innerHTML = toolSvg(tool, true);
+
+  $('#toolZoomTitle').textContent = tool.reference;
+  $('#toolZoomContent').replaceChildren(
+    el('p', { class: 'muted', text: tool.name }),
+    drawing,
+    el('dl', { class: 'specs' }, [
+      ['D1 · Diamètre de coupe', tool.diameter_mm],
+      ['D2 · Diamètre de la queue', tool.shank_mm],
+      ['L1 · Longueur totale', tool.length_mm],
+      ['L2 · Longueur de coupe', tool.cutting_mm],
+      ['L3 · Dégagement', tool.undercut_mm],
+      ['L4 · Bout de la queue à la bague', tool.ring_mm]
+    ].flatMap(([label, value]) => [el('dt', { text: label }), el('dd', { text: mm(value) })]))
+  );
+  $('#toolZoom').showModal();
 }
 
 // --- Carte d'une usineuse ---
@@ -1599,6 +1665,9 @@ function bindInstall() {
 
   // Bouton « J'ai compris », touche Échap, ou toucher le fond autour
   $('#installClose').addEventListener('click', closeInstall);
+  $('#toolZoom').addEventListener('click', event => {      // même geste pour la fraise agrandie
+    if (event.target === event.currentTarget) event.currentTarget.close();
+  });
   $('#install').addEventListener('cancel', event => {
     event.preventDefault();
     closeInstall();

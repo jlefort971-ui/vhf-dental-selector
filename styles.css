@@ -1055,6 +1055,36 @@ td.is-diff {
   width: 100%;
 }
 
+button.tool-drawing {
+  display: block;
+  width: 100%;
+  border: 0;
+  cursor: zoom-in;
+}
+
+/* Fraise agrandie */
+.tool-zoom {
+  width: min(720px, calc(100vw - 24px));
+}
+
+#toolZoomContent {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+#toolZoomContent p {
+  margin: 0;
+  text-align: center;
+}
+
+#toolZoomContent dd {
+  text-align: right;
+  font-weight: 600;
+}
+
 /* Fraises */
 .filters {
   display: grid;
