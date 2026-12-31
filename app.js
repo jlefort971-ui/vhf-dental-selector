@@ -380,7 +380,7 @@ function buildSearchIndex() {
     [m.mode, m.axes, m.formats, machineMaterials(m), m.automation, m.power].filter(Boolean)));
 
   state.tools.forEach(t => add('tool', toolKey(t), t.name || 'Fraise', t.reference,
-    [t.henry_schein_reference, diamondLabel(t.reference) === 'Diamantée' && 'Diamantée', ...(t.materials || []), ...(t.machines || [])].filter(Boolean)));
+    [t.henry_schein_reference, diamondType(t.reference), ...(t.materials || []), ...(t.machines || [])].filter(Boolean)));
 
   state.parts.forEach(p => add('part', partKey(p), p.name || 'Pièce', p.reference,
     [p.category, ...(p.machines || [])].filter(Boolean)));
@@ -690,11 +690,13 @@ function ringColor(reference) {
   return RING_COLORS[reference[0]] || null;
 }
 
-// Fraise zircone : diamantée ou non ? Un D dans la référence (Z100-R2D-35) = revêtement diamant.
-// Rien pour les autres matériaux.
-function diamondLabel(reference) {
-  if (!/^Z/.test(reference)) return '';
-  return /D-/.test(reference) ? 'Diamantée' : 'Non diamantée';
+// Fraise diamantée ? Lu dans la référence (brochure vhf) :
+// un D après la forme et le nombre de dents (Z100-R2D-35) = revêtement diamant ;
+// G = vitrocéramique, toujours en grains de diamant.
+function diamondType(reference) {
+  if (/^G/.test(reference)) return 'Diamantée (grains de diamant)';
+  if (/^[A-Z]\d+-[A-Z]\d+D-/.test(reference)) return 'Diamantée';
+  return '';
 }
 
 // Compteur : chaque dessin a besoin d'un identifiant unique pour son dégradé
@@ -807,13 +809,12 @@ function openZoom(title, subtitle, picture, rows) {
 }
 
 function openToolZoom(tool) {
-  const diamond = diamondLabel(tool.reference);
   const mm = value => value && value + ' mm';
   const drawing = el('div', { class: 'tool-drawing' });
   drawing.innerHTML = toolSvg(tool, true);
 
   openZoom(tool.reference, tool.name, drawing, [
-    ...(diamond ? [['Diamantée', diamond === 'Diamantée' ? 'Oui' : 'Non']] : []),
+    ['Diamantée', diamondType(tool.reference).replace('Diamantée', 'Oui') || 'Non'],
     ['D1 · Diamètre de coupe', mm(tool.diameter_mm)],
     ['D2 · Diamètre de la queue', mm(tool.shank_mm)],
     ['L1 · Longueur totale', mm(tool.length_mm)],
@@ -914,7 +915,6 @@ function machineCard(machine, extra = null) {
 // --- Carte d'une fraise ---
 function toolCard(tool) {
   const key = toolKey(tool);
-  const diamond = diamondLabel(tool.reference);
   const dimensions = [
     tool.diameter_mm ? 'Ø ' + tool.diameter_mm + ' mm' : null,
     tool.length_mm ? 'L ' + tool.length_mm + ' mm' : null
@@ -933,7 +933,10 @@ function toolCard(tool) {
     referenceLine('Réf. Henry Schein', tool.henry_schein_reference),
     el('div', { class: 'tag-list' }, [
       ...(tool.materials || []).map(material => el('span', { class: 'tag', text: material })),
-      diamond ? el('span', { class: 'tag ' + (diamond === 'Diamantée' ? 'tag--diamond' : 'tag--neutral'), text: diamond }) : null
+      el('span', {
+        class: 'tag ' + (diamondType(tool.reference) ? 'tag--diamond' : 'tag--neutral'),
+        text: diamondType(tool.reference) || 'Non diamantée'
+      })
     ]),
     el('p', {
       class: 'muted small',
@@ -1300,7 +1303,7 @@ function renderTools() {
     if (diameter && String(tool.diameter_mm) !== diameter) return false;
     if (length && String(tool.length_mm) !== length) return false;
     if (!q) return true;
-    const haystack = normalize([tool.name, tool.reference, tool.henry_schein_reference, diamondLabel(tool.reference) === 'Diamantée' ? 'Diamantée' : '', ...(tool.materials || [])].join(' '));
+    const haystack = normalize([tool.name, tool.reference, tool.henry_schein_reference, diamondType(tool.reference), ...(tool.materials || [])].join(' '));
     return q.split(' ').every(word => haystack.includes(word));
   });
 
