@@ -458,3 +458,13 @@ button.card:active {
   }
 }
 
+
+/* Étiquette « Diamantée » des fraises */
+.tag.tag--diamond {
+  background: rgba(31, 87, 168, 0.14);
+  color: #1f57a8;
+}
+[data-theme="dark"] .tag.tag--diamond {
+  background: rgba(110, 170, 255, 0.24);
+  color: #b5d4ff;
+}
